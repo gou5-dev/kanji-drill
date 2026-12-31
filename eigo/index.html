@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>入試英語ドリル</title>
-<meta name="claude:search" content="高校受験生向けの英語の学習アプリ。単語の意味とつづり、不規則動詞、文法4択、語順の並べかえ、書きかえ、会話文、チラシ、長文読解を練習し、間違えた問題は間隔をあけて復習する。大問6つ・50分100点の模試つき。赤い表紙と4本線の英語ノートの見た目。English vocabulary, grammar, word order and reading drill for Japanese high school entrance exams.">
+<meta name="claude:search" content="高校受験生向けの英語の学習アプリ。単語の意味とつづり、不規則動詞、文法4択、語順の並べかえ、書きかえ、熟語、会話文、チラシ、長文読解を練習し、間違えた問題は間隔をあけて復習する。大問6つ・50分100点の模試つき。赤い表紙と4本線の英語ノートの見た目。English vocabulary, grammar, word order and reading drill for Japanese high school entrance exams.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-title" content="入試英語ドリル">
@@ -758,7 +758,31 @@ const NIGO=`京都には何回行ったことがありますか。||how/many tim
 この鳥は英語で何とよばれていますか。|What|is/this/bird/called/in|English?
 兄は私に古いカメラをくれました。||my brother/gave/his/old camera/to|me.
 駅まで車で送ってくれませんか。||can/you/drive/me/to|the station?`;
-const KIND={g:['文法の4択','大問1の型。10問'],r:['書きかえ','大問2の型。空らんに1語を書く'],n:['並べかえ(2番目と5番目)','大問3の型。番号の組み合わせをえらぶ'],f:['チラシ・資料','大問4の型。必要な情報をさがす'],d:['会話文の空らん','大問5の型。5つの文をあてはめる'],p:['長文読解','大問6の型。空らん・英問・○×など'],o:['並べかえ(全文)','日本語に合う語順にする'],c:['会話の受け答え','場面に合う表現をえらぶ'],w:['単語の意味','英語を見て意味をえらぶ'],i:['不規則動詞','過去形と過去分詞を書く'],s:['単語のつづり','例文に合う単語を書く']};
+// 熟語|意味|日本語|英文(#が空らん)|答え(,区切り /は別解)|補足
+const JUKUGO=`at once|直ちに、すぐに|すぐに家に帰りなさい。|Go home # #.|at,once|right away も同じ意味
+either A or B|AかBかどちらか|あなたは紅茶かコーヒーのどちらかを選べます。|You can choose # tea # coffee.|either,or|both A and B は「AもBも両方」
+not only A but (also) B|AだけでなくBも|彼は英語だけでなくフランス語も話します。|He speaks # # English but also French.|not,only|主語になるとき、動詞はBに合わせる
+not A but B|AではなくB|これは私のかばんではなく、姉のです。|This is # my bag # my sister's.|not,but|but の後が、伝えたい内容
+on foot|歩いて|私は歩いて学校へ行きます。|I go to school # #.|on,foot|walk to school と書きかえられる。by foot より on foot が基本
+take a bath|風呂に入る|私は夕食の前に風呂に入ります。|I # a # before dinner.|take/have,bath|take a shower は「シャワーを浴びる」
+had better|〜した方がよい|あなたは医者にみてもらった方がよい。|You # # see a doctor.|had,better|後は動詞の原形。否定は had better not 〜
+don't have to|〜する必要がない|あなたは今日そこへ行く必要がありません。|You # # to go there today.|don't,have/need|don't need to も同じ意味。mustn't は「〜してはいけない」
+doesn't have to|〜する必要がない(主語が三人称単数)|彼は早く起きる必要がありません。|He # # to get up early.|doesn't,have/need|doesn't の後は has ではなく have
+a cup of 〜|カップ一杯の〜|紅茶を一杯いかがですか。|Would you like a # # tea?|cup,of|温かい飲み物に使う。2杯なら two cups of tea
+a glass of 〜|コップ一杯の〜|水を一杯ください。|Please give me a # # water.|glass,of|冷たい飲み物に使う。2杯なら two glasses of water
+keep 〜ing|〜し続ける|彼は1時間走り続けました。|He # # for an hour.|kept,running|keep - kept - kept。後は動名詞
+one another|お互いに(3人以上)|クラスの全員がお互いに助け合いました。|All the students in the class helped # #.|one/each,another/other|each other も同じ意味で、今は人数に関係なく使われる
+say to oneself|ひとり言をいう、心の中で思う|「私ならできる」と彼女は心の中で言いました。|She # to #, "I can do it."|said,herself|oneself は主語に合わせて myself、himself などに変える。声に出すひとり言は talk to oneself が多い
+be pleased with 〜|〜が気に入る|彼女は新しいくつが気に入っています。|She is # # her new shoes.|pleased,with|with の後に、気に入った物がくる
+be covered with 〜|〜でおおわれている|その山は雪でおおわれています。|The mountain is # # snow.|covered,with/in|受け身の形だが、by ではなく with を使う
+take off|〜を脱ぐ、はずす|ここではくつを脱いでください。|Please # # your shoes here.|take,off|代名詞のときは take them off の語順
+take off(飛行機)|離陸する|飛行機は時間どおりに離陸しました。|The plane # # on time.|took,off|反対は land「着陸する」
+put on|〜を着る、つける|外は寒いからコートを着なさい。|It's cold outside, so # # your coat.|put,on|put on は「着る」動作、wear は「着ている」状態
+laugh at|〜を笑う|人の失敗を笑ってはいけません。|Don't # # other people's mistakes.|laugh,at|smile at 〜 は「〜にほほえみかける」
+speak to = talk to|〜に話しかける|駅で外国人が私に話しかけてきました。|A foreigner # # me at the station.|spoke/talked,to|speak - spoke - spoken
+call on 人 = visit 人|人を訪問する|私は昨日おじを訪ねました。|I # # my uncle yesterday.|called,on|場所を訪ねるときは call at 〜
+visit 人 = call on 人|人を訪問する(1語で)|私は昨日おじを訪ねました。|I # my uncle yesterday.|visited|visit の後に前置詞はいらない`;
+const KIND={g:['文法の4択','大問1の型。10問'],r:['書きかえ','大問2の型。空らんに1語を書く'],q:['熟語','日本語に合う熟語を書く'],n:['並べかえ(2番目と5番目)','大問3の型。番号の組み合わせをえらぶ'],f:['チラシ・資料','大問4の型。必要な情報をさがす'],d:['会話文の空らん','大問5の型。5つの文をあてはめる'],p:['長文読解','大問6の型。空らん・英問・○×など'],o:['並べかえ(全文)','日本語に合う語順にする'],c:['会話の受け答え','場面に合う表現をえらぶ'],w:['単語の意味','英語を見て意味をえらぶ'],i:['不規則動詞','過去形と過去分詞を書く'],s:['単語のつづり','例文に合う単語を書く']};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const low=c=>c.map((x,i)=>(i||/^(I\b|I'|Math|Mt|English)/.test(x)?x:x[0].toLowerCase()+x.slice(1)).replace(/[.?]$/,''));
@@ -771,6 +795,7 @@ L(BUNPO,([t,a,o,m])=>D.push({id:'g:'+t,k:'g',t,a,o:o.split(/,(?! )/),m,say:t.rep
 L(SEIJO,([j,e])=>{const c=e.split('/');D.push({id:'o:'+j,k:'o',t:j,c,a:c.join(' ').replace(' ,',','),m:j,say:c.join(' ')})});
 L(KAKI,([q,t,a,m])=>{const ans=a.split(','),n=[...ans];D.push({id:'r:'+q+t.length,k:'r',q,t,ans,a:t.replace(/#/g,()=>n.shift().split('/')[0]),m,say:''})});
 L(KAIWA,([t,a,...r])=>{const m=r.pop();D.push({id:'c:'+t,k:'c',t,a,o:r[0].split(/,(?! )/).map(x=>x),m,say:t.replace('___',a).replace(/ \/ /g,' ').replace(/[AB]: /g,'')})});
+L(JUKUGO,([id,mean,j,t,a,m])=>{const ans=a.split(','),n=[...ans];D.push({id:'q:'+id,k:'q',q:j,t,ans,a:t.replace(/#/g,()=>n.shift().split('/')[0]),m:`${id}「${mean}」。${m}`})});
 const TXT=CHOBUN.split('\n\n').map(b=>{const [head,...qs]=b.split('\n'),[h,t,n,k='p']=head.split('|');const x={h,t,n,k,ids:[]};qs.forEach((l,i)=>{const p=l.split('|'),id='p:'+h+':'+i;x.ids.push(id);
  if(p[0]==='#会話'){const sl=p[1].split(';');D.push({id,k,t:'[ A ]〜[ E ] に入る文を、下からえらぼう。',sl,a:sl.map((s,i)=>'ABCDE'[i]+' '+s).join(' / '),m:p[2],x})}
  else if(p[0]==='#整序'){const c=p[2].split('/');D.push({id,k,t:`「${p[1]}」という意味になるように並べかえよう。`,c,a:c.join(' '),m:p[3],say:c.join(' '),x})}
@@ -778,7 +803,7 @@ const TXT=CHOBUN.split('\n\n').map(b=>{const [head,...qs]=b.split('\n'),[h,t,n,k
 const CN='①②③④⑤⑥⑦⑧';
 L(NIGO,([j,pre,c,post])=>{c=c.split('/');const a=`${pre} ${c.join(' ')} ${post}`.trim().replace(/ ([.?])$/,'$1');D.push({id:'n:'+j,k:'n',t:j,pre,c,post,a:a[0].toUpperCase()+a.slice(1),m:'',say:a})});
 D.filter(d=>d.k==='o'&&d.c.length>=6&&new Set(low(d.c)).size===d.c.length).forEach(d=>{const e=d.a.slice(-1);D.push({id:'n:'+d.t,k:'n',t:d.t,pre:'',c:low(d.c),post:e,a:d.a,m:'',say:d.a})});
-D.forEach(d=>{if(d.k==='r')d.say=d.a});
+D.forEach(d=>{if(d.k==='r'||d.k==='q')d.say=d.a});
 const by=Object.fromEntries(D.map(d=>[d.id,d])),norm=s=>s.normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase().replace(/[.?!,]+$/,'').replace(/\s+/g,' '),hit=(v,a)=>a.split('/').some(x=>norm(x)===norm(v));
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const talk=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;s.speak(u)}catch{}};
@@ -817,14 +842,14 @@ const start=(q,m)=>{if(!q.length)return;S={mode:m,q:q.map(d=>d.id),i:0,n:q.lengt
 const run=()=>{clearInterval(tick);$('clock').textContent='';if(S.end){tick=setInterval(clock,500);clock()}ask()};
 const clock=()=>{const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));$('clock').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s)grade()};
 const inp=(i,n,l,c='')=>`<input class="f en ${c}" data-f="${i}" id="f${i}" lang="en" aria-label="${l}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<n-1?'next':'done'}">`;
-const LEAD={w:'意味は?',s:'空らんに入る単語を書こう。',i:'過去形と過去分詞を書こう。',g:'空らんに入るものは?',o:'日本語に合うように並べかえよう。',r:'ほぼ同じ意味になるように書こう。',c:'空らんに入る表現は?',p:'本文を読んで答えよう。',f:'資料を読んで答えよう。',d:'会話を読んで答えよう。',n:'日本語に合うように並べよう。'};
+const LEAD={w:'意味は?',s:'空らんに入る単語を書こう。',i:'過去形と過去分詞を書こう。',g:'空らんに入るものは?',o:'日本語に合うように並べかえよう。',r:'ほぼ同じ意味になるように書こう。',q:'日本語に合うように書こう。',c:'空らんに入る表現は?',p:'本文を読んで答えよう。',f:'資料を読んで答えよう。',d:'会話を読んで答えよう。',n:'日本語に合うように並べよう。'};
 const ask=()=>{const d=by[S.q[S.i]],T=S.mode==='test',B=$('body');let h=`<p class="sub">${KIND[d.k][0]}・${LEAD[d.k]}</p>`;
  $('prog').textContent=S.i<S.n?`${S.i+1} / ${S.n}`:`もう一度 あと${S.q.length-S.i}問`;
  if(d.x)h+=`<div class="text en" tabindex="0"><p><b>${esc(d.x.h)}</b></p>${d.x.t.split(' / ').map(p=>`<p>${esc(p)}</p>`).join('')}<p class="sub">${esc(d.x.n)}</p></div>`;
  if(d.k==='w')h+=`<p class="q en big">${esc(d.t)}</p>`;
  else if(d.k==='s')h+=`<p class="q en">${esc(d.t).replace(/\{(.+?)\}/,(_,w)=>inp(0,1,'単語'))}<br><span class="ja">${esc(d.j)}</span></p><p class="sub">ヒント:「${esc(d.h)}」 ${d.a[0]} から始まる${d.a.length}文字</p>`;
  else if(d.k==='i')h+=`<p class="q en big">${esc(d.t)}<br><span class="ja">${esc(d.j)}</span></p><div class="two2"><label>過去形${inp(0,2,'過去形')}</label><label>過去分詞${inp(1,2,'過去分詞')}</label></div>`;
- else if(d.k==='r'){let i=0;h+=`<p class="q en"><span style="font-weight:500">${esc(d.q)}</span></p><p class="q en">${esc(d.t).replace(/#(?!\d)/g,()=>inp(i++,d.ans.length,`${i}番目の空らん`))}</p>`}
+ else if(d.k==='r'||d.k==='q'){let i=0;h+=`<p class="q en"><span style="font-weight:500">${esc(d.q)}</span></p><p class="q en">${esc(d.t).replace(/#(?!\d)/g,()=>inp(i++,d.ans.length,`${i}番目の空らん`))}</p>`}
  else if(d.k==='n')h+=`<p class="q">${esc(d.t)}</p><p class="en" style="font-size:18px">${esc(d.pre)} [ ${d.c.map(()=>'＿').join(' / ')} ] ${esc(d.post)}</p><div class="line chips en" id="ln" aria-label="並べた語"></div><div class="chips en" id="bk"></div><p style="margin:16px 0 8px"><b>2番目と5番目の組み合わせは?</b></p><div class="opts pair" id="opt"></div>`;
  else if(d.sl)h+=`<p class="q">${esc(d.t)}</p><div class="opts en">${d.sl.map((x,i)=>`<button class="btn slot" data-s="${i}"></button>`).join('')}</div><div class="opts en" id="bank">${mix(d.sl).map(x=>`<button class="btn" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
  else if(d.c)h+=`<p class="q">${esc(d.t)}</p><div class="line chips en" id="ln" aria-label="並べた語"></div><div class="chips en" id="bk"></div>`;
@@ -858,7 +883,7 @@ const record=(d,ok)=>{if(S.i<S.n){mark(d.id,ok);if(ok)S.ok++;else S.miss.push(d.
 const judged=(d,ok,note)=>{record(d,ok);$('out').innerHTML=`<p class="mark" style="margin-top:14px">${ok?'○ 正解':'× '+(note||'ざんねん')}</p>`+card(d)+`<div class="act"><button class="btn wide main" id="nx">次へ</button></div>`;if($('sayb'))$('sayb').onclick=()=>talk(d.say);$('nx').onclick=step;$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})};
 const step=()=>{S.i++;S.i<S.q.length?ask():finish()};
 const next=a=>{S.ans.push(a);S.i++;S.i<S.n?ask():grade()};
-const what=d=>d.k==='s'?d.j:d.k==='r'?d.q:d.x?`${d.x.h}: ${d.t}`:d.t.replace('___','(   )');
+const what=d=>d.k==='s'?d.j:d.q?d.q:d.x?`${d.x.h}: ${d.t}`:d.t.replace('___','(   )');
 const finish=()=>{$('prog').textContent='結果';const m=S.miss.map(i=>by[i]);
  $('body').innerHTML=`<p class="done">${S.ok} / ${S.n}</p><p>${m.length?'間違えた問題は、苦手に入りました。':'全問正解です。次の復習日に、また出題します。'}</p><ul class="rev">${m.map(d=>`<li><div><span class="sub">${esc(what(d))}</span><br><b class="en">${esc(d.a)}</b></div></li>`).join('')}</ul><div class="act"><button class="btn" id="hm">ホームへ</button><button class="btn main" id="mr">もう10問</button></div>`;
  S=null;$('hm').onclick=()=>show('home');$('mr').onclick=()=>start(today(),'drill')};
@@ -871,7 +896,7 @@ const list=()=>{const q=$('find').value.trim().toLowerCase(),f=$('filt').value,a
  $('items').innerHTML=a.map(d=>{const p=P.items[d.id];return `<li><small>${!p?'':p.last===0?'苦手':p.l>=3?'定着':'学習中'}</small><span class="sub">${esc(what(d))}</span><br><b class="en">${esc(d.a)}</b><br><span class="sub">${esc(d.m)}</span></li>`}).join('')||'<li>あてはまる問題がありません。</li>'};
 $('filt').innerHTML='<option value="all">すべて</option><option value="weak">苦手だけ</option>'+Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('find').oninput=$('filt').onchange=list;
-const today=()=>{const p=pick(D.filter(d=>!d.x),D.length),o=p.filter(due).slice(0,7),c={g:3,r:2,n:2,w:1,i:1,c:1,o:0,s:0};
+const today=()=>{const p=pick(D.filter(d=>!d.x),D.length),o=p.filter(due).slice(0,7),c={g:3,r:2,n:1,q:1,w:1,i:1,c:1,o:0,s:0};
  for(const d of p)if(o.length<10&&!o.includes(d)&&o.filter(x=>x.k===d.k).length<c[d.k])o.push(d);
  for(const d of p)if(o.length<10&&!o.includes(d))o.push(d);return mix(o)};
 const read=n=>start(TXT[n].ids.map(i=>by[i]),'drill'),fresh=(k,min=0)=>TXT.map((t,i)=>[i,t.k===k&&t.ids.length>=min?0:1e6,t.ids.filter(x=>P.items[x]).length+Math.random()]).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0][0];
