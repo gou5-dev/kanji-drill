@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>入試英語ドリル</title>
+<meta name="claude:search" content="高校受験生向けの英語の学習アプリ。単語の意味とつづり、不規則動詞、文法4択、語順の並べかえ、書きかえ、会話文、チラシ、長文読解を練習し、間違えた問題は間隔をあけて復習する。大問6つ・50分100点の模試つき。赤い表紙と4本線の英語ノートの見た目。English vocabulary, grammar, word order and reading drill for Japanese high school entrance exams.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="入試英語ドリル">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#211619);--ink:light-dark(#241a1c,#f6ecea);--sub:light-dark(#655558,#c2aeb0);--line:light-dark(#e0d6d5,#4b393d);--red:light-dark(#b51f33,#96192b);--mark:light-dark(#b51f33,#ff8d94);--sky:light-dark(#2f7fb8,#7cc0ee);--soft:light-dark(#fbeeea,#33232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-weight:800;font-size:clamp(34px,8vw,52px);line-height:1.1}h2{font-weight:800;font-size:22px;line-height:1.35}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.band{padding:28px max(5vw,16px)}.in{max-width:1000px;margin:auto}
+.en{font-family:"Helvetica Neue",Arial,"Hiragino Sans",sans-serif}
+.btn{min-height:48px;padding:10px 18px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);font-weight:700}
+.main{background:light-dark(#241a1c,#f6ecea);color:light-dark(#fff,#211619)}.btn:disabled{opacity:.45;cursor:default}
+.sub{color:var(--sub);font-size:14px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+.hero{background:var(--red);color:#fff}.hero .in{display:grid;gap:20px}
+.hero .btn{background:#fff;color:#241a1c;border-color:#fff;font-size:18px}.hero p{font-weight:700;margin-top:8px}
+.exam{display:flex;gap:8px;align-items:center;font-size:14px}.exam input{min-height:48px;font-size:16px;padding:4px 8px;border:0;border-radius:8px;background:#fff;color:#241a1c;color-scheme:light}
+.note{background:#fff;color:#241a1c;padding:14px 16px 12px;border-radius:4px}
+.note .ln{font:400 clamp(23px,6.4vw,38px)/1 "Chalkboard SE","Comic Sans MS","Comic Neue",cursive;line-height:2;background:linear-gradient(#8fbfe0 0 0) 0 .42em/100% 1px,linear-gradient(#8fbfe0 0 0) 0 .92em/100% 1px,linear-gradient(#d8545f 0 0) 0 1.36em/100% 2px,linear-gradient(#8fbfe0 0 0) 0 1.8em/100% 1px;background-size:100% 2em;background-image:repeating-linear-gradient(transparent 0 .56em,#9cc6e3 .56em calc(.56em + 1px),transparent calc(.56em + 1px) .92em,#9cc6e3 .92em calc(.92em + 1px),transparent calc(.92em + 1px) 1.33em,#d8545f 1.33em calc(1.33em + 2px),transparent calc(1.33em + 2px) 1.68em,#9cc6e3 1.68em calc(1.68em + 1px),transparent calc(1.68em + 1px) 2em);background-position:0 0}
+.note div:last-child{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:6px;font-size:15px}
+.say{min-height:44px;padding:6px 14px;border:2px solid currentColor;border-radius:8px;background:none;font-weight:700;font-size:14px;white-space:nowrap}
+@media(min-width:680px){.hero .in{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:36px}}
+</style>
+<section class="band hero"><div class="in">
+<div><h1>入試英語<br>ドリル</h1><p id="count"></p><div class="row" style="margin-top:14px"><button class="btn" id="go">今日の10問</button><label class="exam">入試日 <input type="date" id="exam"></label></div></div>
+<div class="note"><div class="ln" id="sen" lang="en"></div><div><span id="senj"></span><button class="say" id="sens">聞く</button></div></div>
+</div></section>
+<style>
+.kinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px;margin-top:8px}
+.kinds button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:15px 0}
+.kinds b{font-size:18px}.kinds .sub:nth-child(3){grid-column:1/3}.bar{grid-column:1/3;height:8px;background:var(--line);margin-top:6px}.bar i{display:block;height:100%;background:var(--red)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 32px}.two p{margin:6px 0 14px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:130px;margin-top:12px}
+.week div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:13px}.week i{width:100%;background:var(--sky);min-height:2px}
+</style>
+<section class="band"><div class="in"><h2>種類をえらんで練習</h2><p class="sub">赤い線は、日をあけて3回以上正解した「定着」の割合です。</p><div class="kinds" id="kinds"></div>
+<h2 style="margin-top:28px">文章をえらんで読む</h2><div class="row" id="txts" style="margin-top:10px"></div></div></section>
+<section class="band" style="background:var(--soft)"><div class="in two">
+<div><h2>過去問の型の模試</h2><p>文法10、書きかえ5、並べかえ5、チラシ4、会話9、長文15前後。大問6つ、50分、100点満点。答え合わせは最後です。</p><button class="btn main" id="test">模試をはじめる</button></div>
+<div><h2 id="wt"></h2><p>間違えた問題だけを出します。正解すると次の復習日が決まります。</p><div class="row"><button class="btn" id="weak">苦手を復習</button><button class="btn" id="tolist">問題一覧</button></div></div>
+</div></section>
+<section class="band"><div class="in"><h2>この7日間に解いた数</h2><div class="week" id="week"></div>
+<p class="sub" style="margin-top:22px">例文と文章はすべてオリジナルで、過去問ではありません。教科書のすべての単語や文法を収録したものではないので、学校の教科書やワークとあわせて使ってください。「聞く」の音声は、使っている端末の読み上げ機能によるものです。</p><p class="sub" id="sync" role="status" style="margin-top:8px"></p></div></section>
+</main>
+
+<main id="quiz" hidden>
+<style>
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--red);color:#fff;padding:8px max(5vw,16px);font-weight:700}
+.top button{background:none;border:0;min-height:44px;padding:0 4px;font-weight:700;text-decoration:underline}
+#body{max-width:640px;margin:auto;padding:18px 16px 40px}
+.q{font-size:21px;line-height:1.65;font-weight:700;margin:4px 0 16px;overflow-wrap:break-word}.q .ja{font-size:16px;font-weight:500}.big{font-size:34px;line-height:1.3}
+.text{max-height:46vh;overflow-y:auto;border:2px solid var(--ink);padding:14px 16px;margin-bottom:14px;line-height:1.75}.text p+p{margin-top:.7em}.text .sub{margin-top:.8em}
+.opts{display:grid;gap:10px}.opts .btn{text-align:left;font-size:17px;min-height:52px}.opts .btn:disabled{opacity:1}
+.pair{grid-template-columns:1fr 1fr}.pair .btn{text-align:center;font-size:21px}.slot{border-style:dashed}.slot.now{border-color:var(--mark);border-style:solid}#bank{margin-top:14px;padding-top:14px;border-top:2px solid var(--ink)}#bank .btn{background:var(--soft)}#bank .btn:disabled{opacity:.3}
+.good{border-color:var(--mark)!important;border-width:4px!important}.bad{text-decoration:line-through}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.act .wide{grid-column:1/3}
+.f{font-size:19px;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg)}
+.q .f{width:6.4em;margin:3px 2px;font-weight:500}.f.long{width:100%}.f.ng{border-color:var(--mark);text-decoration:line-through}.f:disabled{opacity:1}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two2 label{font-size:14px;font-weight:700}.two2 .f{width:100%}
+.line{min-height:104px;border-bottom:2px solid var(--mark);border-top:1px solid var(--sky);padding:8px 0;margin-bottom:14px}.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chips button{min-height:44px;padding:6px 13px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);font-size:18px;font-weight:700}.line button{background:var(--soft)}
+.res{margin-top:16px;padding:16px;background:var(--soft)}.res .a{font-size:23px;font-weight:800;line-height:1.4;overflow-wrap:break-word}.res .say{margin-top:10px}.mark{color:var(--mark);font-size:22px;font-weight:800}
+.done{font-weight:800;font-size:56px;line-height:1.1;color:var(--mark)}
+.rev{list-style:none;margin:16px 0;padding:0}.rev li{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;overflow-wrap:break-word}
+</style>
+<div class="top"><button id="quit">やめる</button><span id="prog"></span><span id="clock"></span></div><div id="body"></div>
+</main>
+
+<main id="list" hidden>
+<style>
+.fl{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.fl input,.fl select{min-height:46px;font-size:16px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);padding:6px 12px;flex:1 1 150px}
+.items{columns:2 320px;column-gap:32px;list-style:none;padding:0;margin:0}.items li{break-inside:avoid;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:break-word}.items b{font-size:18px}.items small{font-size:13px;color:var(--mark);font-weight:700;float:right}
+</style>
+<div class="top"><button id="back">もどる</button><span>問題一覧</span><span></span></div>
+<div class="band"><div class="in"><div class="fl"><input id="find" type="search" placeholder="英語・日本語でさがす" aria-label="英語・日本語でさがす" autocapitalize="off"><select id="filt" aria-label="しぼりこみ"></select></div><ul class="items" id="items"></ul></div></div>
+</main>
+
+<script>
+{
+// 単語|意味|品詞|例文({}が単語)|訳
+const TANGO=`agree|賛成する|動|I {agree} with your idea.|私はあなたの考えに賛成です。
+allow|許す、許可する|動|My parents {allow} me to use the computer.|両親は私がコンピュータを使うのを許しています。
+answer|答える|動|Please {answer} my question.|私の質問に答えてください。
+arrive|到着する|動|The train will {arrive} at Osaka soon.|電車はまもなく大阪に到着します。
+become|〜になる|動|She wants to {become} a doctor.|彼女は医者になりたいと思っています。
+believe|信じる|動|I {believe} your story.|私はあなたの話を信じます。
+borrow|借りる|動|Can I {borrow} your pen?|あなたのペンを借りてもいいですか。
+bring|持ってくる|動|Please {bring} your lunch tomorrow.|明日、昼食を持ってきてください。
+build|建てる|動|They will {build} a new school.|彼らは新しい学校を建てるでしょう。
+carry|運ぶ|動|Can you {carry} this box?|この箱を運んでくれますか。
+catch|つかまえる、(乗り物に)間に合う|動|I ran to {catch} the bus.|バスに間に合うように走りました。
+change|変える|動|We can {change} the world.|私たちは世界を変えられます。
+choose|選ぶ|動|Please {choose} one from these books.|これらの本から1冊選んでください。
+clean|そうじする|動|We {clean} our classroom every day.|私たちは毎日教室をそうじします。
+collect|集める|動|My hobby is to {collect} old stamps.|私の趣味は古い切手を集めることです。
+communicate|意思を伝え合う|動|We {communicate} with each other in English.|私たちはおたがいに英語で意思を伝え合います。
+continue|続ける|動|I will {continue} to study English.|私は英語の勉強を続けます。
+decide|決める|動|I can't {decide} what to eat.|何を食べるか決められません。
+decrease|減る|動|The number of students will {decrease}.|生徒の数は減るでしょう。
+develop|発達させる、開発する|動|They want to {develop} a new robot.|彼らは新しいロボットを開発したいのです。
+discover|発見する|動|Scientists often {discover} new things.|科学者はよく新しいものを発見します。
+enjoy|楽しむ|動|I {enjoy} listening to music.|私は音楽を聞いて楽しみます。
+explain|説明する|動|Can you {explain} the rule?|その規則を説明してくれますか。
+express|表現する|動|It is important to {express} your feelings.|自分の気持ちを表現することは大切です。
+forget|忘れる|動|Don't {forget} to lock the door.|ドアにかぎをかけるのを忘れないで。
+grow|成長する、育てる|動|My grandfather and I {grow} vegetables.|祖父と私は野菜を育てています。
+happen|起こる|動|What will {happen} next?|次に何が起こるのでしょう。
+improve|上達させる、改善する|動|I want to {improve} my English.|私は英語を上達させたいです。
+increase|増える|動|The number of visitors will {increase}.|訪問者の数は増えるでしょう。
+introduce|紹介する|動|Let me {introduce} my friend.|友人を紹介させてください。
+invite|招待する|動|I will {invite} her to the party.|彼女をパーティーに招待します。
+join|参加する|動|Why don't you {join} our club?|私たちの部に入りませんか。
+laugh|笑う|動|His stories always make us {laugh}.|彼の話はいつも私たちを笑わせます。
+leave|去る、出発する|動|I {leave} home at seven.|私は7時に家を出ます。
+lend|貸す|動|Can you {lend} me your dictionary?|辞書を私に貸してくれますか。
+lose|失う、負ける|動|Don't {lose} your ticket.|切符をなくさないで。
+move|動く、引っこす|動|My family will {move} to Osaka.|私の家族は大阪に引っこします。
+practice|練習する|動|I {practice} the piano every day.|私は毎日ピアノを練習します。
+prepare|準備する|動|We have to {prepare} for the test.|私たちはテストの準備をしなければなりません。
+protect|守る|動|We must {protect} nature.|私たちは自然を守らなければなりません。
+reach|着く、届く|動|We will {reach} the top soon.|私たちはもうすぐ頂上に着きます。
+realize|気づく、実感する|動|I began to {realize} the importance of time.|私は時間の大切さに気づき始めました。
+receive|受け取る|動|I was happy to {receive} your letter.|あなたの手紙を受け取ってうれしかったです。
+reduce|減らす|動|We should {reduce} plastic bags.|私たちはビニール袋を減らすべきです。
+remember|覚えている、思い出す|動|I {remember} his name.|私は彼の名前を覚えています。
+respect|尊敬する、尊重する|動|I {respect} my grandfather.|私は祖父を尊敬しています。
+save|救う、節約する|動|Turn off the light to {save} energy.|エネルギーを節約するために明かりを消しなさい。
+share|共有する、分け合う|動|I {share} a room with my sister.|私は妹と部屋を共有しています。
+solve|解決する|動|We have to {solve} this problem.|私たちはこの問題を解決しなければなりません。
+spend|費やす、過ごす|動|I {spend} two hours reading.|私は読書に2時間費やします。
+support|支える|動|My friends always {support} me.|友人たちはいつも私を支えてくれます。
+teach|教える|動|I want to {teach} science.|私は理科を教えたいです。
+throw|投げる|動|Don't {throw} trash here.|ここにごみを投げてはいけません。
+travel|旅行する|動|I want to {travel} around the world.|私は世界中を旅行したいです。
+understand|理解する|動|I can't {understand} this sentence.|私はこの文を理解できません。
+volunteer|ボランティア(をする人)|名|She works as a {volunteer} at the hospital.|彼女は病院でボランティアとして働いています。
+wear|着ている、身につける|動|We {wear} school uniforms.|私たちは制服を着ています。
+worry|心配する|動|Don't {worry} about it.|それについて心配しないで。
+advice|助言|名|Thank you for your {advice}.|助言をありがとう。
+animal|動物|名|What {animal} do you like?|何の動物が好きですか。
+bridge|橋|名|They crossed the long {bridge}.|彼らは長い橋を渡りました。
+building|建物|名|That tall {building} is a hotel.|あの高い建物はホテルです。
+business|仕事、事業|名|He went to Tokyo on {business}.|彼は仕事で東京へ行きました。
+century|世紀|名|We live in the 21st {century}.|私たちは21世紀に生きています。
+chance|機会|名|It was a good {chance} to speak English.|それは英語を話すよい機会でした。
+climate|気候|名|{Climate} change is a big problem.|気候変動は大きな問題です。
+company|会社|名|My father works for a car {company}.|父は自動車会社で働いています。
+country|国|名|Which {country} do you want to visit?|どの国を訪れたいですか。
+culture|文化|名|I am interested in Japanese {culture}.|私は日本の文化に興味があります。
+custom|習慣|名|It is a Japanese {custom} to take off your shoes.|くつをぬぐのは日本の習慣です。
+difference|ちがい|名|What is the {difference} between the two?|その二つのちがいは何ですか。
+disaster|災害|名|We must prepare for a {disaster}.|私たちは災害に備えなければなりません。
+dream|夢|名|My {dream} is to be a singer.|私の夢は歌手になることです。
+education|教育|名|Every child needs {education}.|すべての子どもに教育が必要です。
+environment|環境|名|We should protect the {environment}.|私たちは環境を守るべきです。
+example|例|名|Let me show you an {example}.|例を示しましょう。
+experience|経験|名|It was a wonderful {experience}.|それはすばらしい経験でした。
+festival|祭り|名|The summer {festival} is held in August.|夏祭りは8月に開かれます。
+foreigner|外国人|名|A {foreigner} asked me the way.|外国人が私に道をたずねました。
+future|未来|名|What do you want to do in the {future}?|将来、何をしたいですか。
+goal|目標|名|My {goal} is to pass the test.|私の目標はテストに合格することです。
+government|政府|名|The {government} made a new plan.|政府は新しい計画を立てました。
+health|健康|名|Walking is good for your {health}.|歩くことは健康によいです。
+history|歴史|名|This town has a long {history}.|この町には長い歴史があります。
+hospital|病院|名|She was taken to the {hospital}.|彼女は病院に運ばれました。
+information|情報|名|I need more {information} about the event.|その行事についてもっと情報が必要です。
+knowledge|知識|名|Reading gives us {knowledge}.|読書は私たちに知識を与えます。
+language|言語|名|English is a common {language}.|英語は共通の言語です。
+library|図書館|名|I studied at the {library}.|私は図書館で勉強しました。
+message|伝言|名|Can I leave a {message}?|伝言を残してもいいですか。
+nature|自然|名|I love the beauty of {nature}.|私は自然の美しさが大好きです。
+neighbor|近所の人|名|My {neighbor} has two dogs.|近所の人は犬を2ひき飼っています。
+opinion|意見|名|What is your {opinion}?|あなたの意見は何ですか。
+peace|平和|名|We hope for world {peace}.|私たちは世界平和を願っています。
+population|人口|名|The {population} of this city is large.|この市の人口は多いです。
+problem|問題|名|There is no {problem}.|問題はありません。
+reason|理由|名|Tell me the {reason}.|その理由を教えてください。
+restaurant|レストラン|名|We had dinner at a {restaurant}.|私たちはレストランで夕食を食べました。
+science|理科、科学|名|My favorite subject is {science}.|私の好きな教科は理科です。
+season|季節|名|Spring is my favorite {season}.|春は私の好きな季節です。
+society|社会|名|We live in a changing {society}.|私たちは変化する社会に生きています。
+technology|科学技術|名|{Technology} makes our lives easier.|科学技術は私たちの生活を楽にします。
+temperature|温度、気温|名|The {temperature} is very high today.|今日は気温がとても高いです。
+tradition|伝統|名|This dance is an old {tradition}.|この踊りは古い伝統です。
+vegetable|野菜|名|A tomato is a {vegetable}.|トマトは野菜です。
+village|村|名|He was born in a small {village}.|彼は小さな村で生まれました。
+weather|天気|名|How is the {weather} today?|今日の天気はどうですか。
+beautiful|美しい|形|What a {beautiful} flower!|なんて美しい花でしょう。
+careful|注意深い|形|Be {careful} when you cross the street.|通りを渡るときは注意しなさい。
+convenient|便利な|形|Smartphones are very {convenient}.|スマートフォンはとても便利です。
+dangerous|危険な|形|It is {dangerous} to swim here.|ここで泳ぐのは危険です。
+delicious|とてもおいしい|形|This cake is {delicious}.|このケーキはとてもおいしいです。
+different|ちがった、異なる|形|We have {different} opinions.|私たちは異なる意見をもっています。
+difficult|難しい|形|This question is too {difficult}.|この問題は難しすぎます。
+excited|わくわくした|形|I was {excited} at the game.|私はその試合にわくわくしました。
+expensive|高価な|形|This watch is too {expensive} for me.|この腕時計は私には高すぎます。
+famous|有名な|形|Kyoto is {famous} for its temples.|京都は寺で有名です。
+favorite|お気に入りの|形|What is your {favorite} food?|あなたの大好きな食べ物は何ですか。
+foreign|外国の|形|I want to learn a {foreign} language.|私は外国語を学びたいです。
+healthy|健康的な|形|Eat well to stay {healthy}.|健康でいるためによく食べなさい。
+important|重要な|形|Sleep is {important} for everyone.|睡眠はだれにとっても重要です。
+interesting|おもしろい|形|This book is {interesting}.|この本はおもしろいです。
+kind|親切な|形|She is {kind} to everyone.|彼女はだれにでも親切です。
+lonely|孤独な、さびしい|形|I felt {lonely} without my friends.|友人がいなくてさびしく感じました。
+necessary|必要な|形|It is {necessary} to have a dream.|夢をもつことは必要です。
+possible|可能な|形|It is {possible} to finish it today.|今日それを終えることは可能です。
+popular|人気のある|形|Soccer is {popular} in many countries.|サッカーは多くの国で人気があります。
+proud|誇りに思って|形|I am {proud} of my team.|私はチームを誇りに思っています。
+quiet|静かな|形|Please be {quiet} in the library.|図書館では静かにしてください。
+similar|似ている|形|Your bag is {similar} to mine.|あなたのかばんは私のに似ています。
+surprised|驚いた|形|I was {surprised} at the news.|私はその知らせに驚きました。
+useful|役に立つ|形|This dictionary is {useful}.|この辞書は役に立ちます。
+various|さまざまな|形|There are {various} jobs in the world.|世界にはさまざまな仕事があります。
+almost|ほとんど|副|It is {almost} ten o'clock.|もうすぐ10時です。
+already|すでに|副|I have {already} finished lunch.|私はもう昼食を終えました。
+especially|特に|副|I like fruit, {especially} apples.|私は果物、特にりんごが好きです。
+finally|ついに|副|We {finally} won the game.|私たちはついに試合に勝ちました。
+however|しかしながら|副|I was tired. {However}, I kept running.|私は疲れていました。しかし、走り続けました。
+instead|代わりに|副|Let's walk {instead} of taking a bus.|バスに乗る代わりに歩きましょう。
+probably|たぶん|副|It will {probably} rain tomorrow.|明日はたぶん雨でしょう。
+suddenly|突然|副|{Suddenly}, the light went out.|突然、明かりが消えました。
+together|いっしょに|副|Let's sing {together}.|いっしょに歌いましょう。
+usually|ふつう、たいてい|副|I {usually} get up at six.|私はふつう6時に起きます。`;
+// 不規則動詞 原形|過去形|過去分詞|意味
+const DOUSHI=`be|was/were|been|〜である
+become|became|become|〜になる
+begin|began|begun|始める
+break|broke|broken|こわす
+bring|brought|brought|持ってくる
+build|built|built|建てる
+buy|bought|bought|買う
+catch|caught|caught|つかまえる
+choose|chose|chosen|選ぶ
+come|came|come|来る
+do|did|done|する
+draw|drew|drawn|(絵を)かく
+drink|drank|drunk|飲む
+drive|drove|driven|運転する
+eat|ate|eaten|食べる
+fall|fell|fallen|落ちる
+feel|felt|felt|感じる
+find|found|found|見つける
+fly|flew|flown|飛ぶ
+forget|forgot|forgotten/forgot|忘れる
+give|gave|given|与える
+go|went|gone|行く
+grow|grew|grown|成長する
+hear|heard|heard|聞こえる
+hold|held|held|持つ、開く
+keep|kept|kept|保つ
+know|knew|known|知っている
+leave|left|left|去る
+lose|lost|lost|失う
+make|made|made|作る
+meet|met|met|会う
+put|put|put|置く
+read|read|read|読む
+ride|rode|ridden|乗る
+run|ran|run|走る
+say|said|said|言う
+see|saw|seen|見る
+sell|sold|sold|売る
+send|sent|sent|送る
+show|showed|shown/showed|見せる
+sing|sang|sung|歌う
+sleep|slept|slept|眠る
+speak|spoke|spoken|話す
+spend|spent|spent|費やす
+swim|swam|swum|泳ぐ
+take|took|taken|取る、連れていく
+teach|taught|taught|教える
+tell|told|told|話す、伝える
+think|thought|thought|考える
+throw|threw|thrown|投げる
+understand|understood|understood|理解する
+wear|wore|worn|着ている
+win|won|won|勝つ
+write|wrote|written|書く`;
+// 文法4択 文(___)|正解|ほか|解説
+const BUNPO=`She ___ to school by bike every day.|goes|go,going,gone|主語が三人称単数で現在の文なので goes。「彼女は毎日自転車で学校へ行きます」
+I ___ TV when my mother came home.|was watching|am watching,watch,have watched|「〜していた」は過去進行形。「母が帰ったとき、私はテレビを見ていました」
+There ___ many people in the park yesterday.|were|was,are,is|people は複数で、yesterday があるので were
+We ___ going to visit Kyoto next week.|are|will,do,have|be going to で未来の予定を表す
+You ___ finish your homework now. You can do it later.|don't have to|must not,can't,shouldn't have|don't have to は「〜する必要はない」。must not は「〜してはいけない」
+___ I open the window? — Sure.|May|Will,Must,Would|May I 〜? は「〜してもいいですか」
+He ___ be tired. He worked all night.|must|must not,can't,has|must には「〜にちがいない」の意味もある
+I want ___ a teacher.|to be|be,being,been|want to+動詞の原形「〜したい」
+I enjoyed ___ with my friends.|talking|to talk,talk,talked|enjoy の後は動名詞(〜ing)
+She finished ___ the book.|reading|to read,read,reads|finish の後は動名詞
+I hope ___ you again.|to see|seeing,see,saw|hope の後は不定詞
+Thank you for ___ me.|helping|help,to help,helped|前置詞の後は動名詞
+He is good at ___ soccer.|playing|play,to play,plays|be good at 〜ing「〜するのが得意だ」
+It is important ___ us to learn English.|for|of,to,with|It is 〜 for 人 to …「人が…するのは〜だ」
+I don't know ___ to use this machine.|how|what,who,which|how to 〜「〜のしかた」
+My mother told me ___ my room.|to clean|clean,cleaning,cleaned|tell 人 to 〜「人に〜するように言う」
+This box is ___ heavy for me to carry.|too|so,very,enough|too 〜 to …「…するには〜すぎる」
+He is old ___ to drive a car.|enough|too,so,such|〜 enough to …「…するのに十分〜」
+My father made me ___ the dishes.|wash|to wash,washing,washed|make 人 動詞の原形「人に〜させる」
+Please let me ___ you.|help|to help,helping,helped|let 人 動詞の原形「人に〜させてあげる」
+The news made us ___.|happy|happily,happiness,to happy|make 人 形容詞「人を〜にする」
+We call him ___.|Ken|to Ken,as Ken's,for Ken|call A B「AをBとよぶ」
+This picture was ___ by my sister.|painted|paint,painting,paints|受け身は be動詞+過去分詞
+English is ___ in many countries.|spoken|spoke,speaking,speaks|speak - spoke - spoken
+This temple ___ built 300 years ago.|was|is,did,has|過去の受け身なので was built
+I have lived in Osaka ___ 2015.|since|for,from,in|since は始まった時、for は期間
+I have known him ___ five years.|for|since,during,while|for+期間「〜の間」
+Have you ever ___ to Kyoto?|been|gone,go,went|have been to「〜へ行ったことがある」
+She has already ___ her homework.|done|did,do,doing|現在完了は have/has+過去分詞
+I have ___ seen such a beautiful picture.|never|ever,yet,already|have never+過去分詞「一度も〜ない」
+Have you finished lunch ___?|yet|already,still,ever|疑問文の yet は「もう」
+It has been ___ since this morning.|raining|rained,rain,to rain|have been 〜ing「ずっと〜し続けている」
+This is the ___ building in this city.|tallest|taller,tall,most tall|the+最上級+in 場所
+Tom is ___ than his brother.|taller|tallest,tall,more tall|比較級+than
+This question is ___ difficult than that one.|more|most,much,very|長い形容詞の比較級は more 〜
+My bag is as ___ as yours.|big|bigger,biggest,more big|as+もとの形+as「同じくらい〜」
+Which do you like ___, tea or coffee?|better|best,good,well|2つを比べるので better
+Mt. Fuji is higher than ___ other mountain in Japan.|any|all,every one,some|比較級+than any other+単数名詞
+The boy ___ is playing the guitar is Ken.|who|which,whose,what|人を説明する関係代名詞の主格は who
+This is a book ___ has many pictures.|which|who,whose,what|物を説明する関係代名詞の主格は which か that
+The man ___ I met yesterday was kind.|that|which,whose,what|人を説明する目的格は that か who(whom)。省略もできる
+The girl ___ under the tree is my sister.|sitting|sat,sits,sit|「座っている少女」。現在分詞が前の名詞を説明
+This is a car ___ in Japan.|made|making,make,makes|「日本で作られた車」。過去分詞が前の名詞を説明
+I don't know where ___.|he lives|does he live,lives he,he live|間接疑問は疑問詞+主語+動詞の順
+Do you know what time ___?|it is|is it,it was be,does it|間接疑問。「何時か知っていますか」
+If it ___ tomorrow, we will stay home.|rains|will rain,rained,raining|時や条件を表す if の中は、未来のことも現在形
+If I ___ you, I would talk to her.|were|am,will be,be|仮定法過去。現在の事実とちがう仮定
+I wish I ___ fly like a bird.|could|can,will,may|I wish+過去形「〜ならいいのに」
+I was sleeping ___ the phone rang.|when|if,that,because of|when「〜したとき」
+___ it was raining, we played soccer.|Although|Because,If,So|although「〜だけれども」
+He was sick, ___ he didn't come to school.|so|but,or,because|so「だから」
+Hurry up, ___ you will miss the bus.|or|and,but,so|命令文, or 〜「…しなさい、さもないと〜」
+Study hard, ___ you will pass the test.|and|or,but,because|命令文, and 〜「…しなさい、そうすれば〜」
+Both Ken ___ Mary like music.|and|or,but,with|both A and B「AもBも両方」
+He can speak not only English ___ also French.|but|and,or,so|not only A but also B「AだけでなくBも」
+Yumi and I ___ good friends.|are|am,is,was|主語は2人なので are
+___ is your birthday? — It's May 5.|When|Where,What,Who|時をたずねるのは When
+___ did you go there? — By train.|How|What,Why,Who|手段をたずねるのは How
+How ___ books do you have?|many|much,long,old|数えられる名詞の数は How many
+There is a little ___ in the glass.|water|waters,cup,apples|a little は数えられない名詞につく
+I have a ___ friends in America.|few|little,much,lot|a few は数えられる名詞につく
+The party was held ___ Sunday.|on|in,at,to|曜日や日付の前は on
+School begins ___ eight thirty.|at|in,on,by the|時刻の前は at
+I was born ___ 2011.|in|on,at,for|年、月、季節の前は in
+Please finish this work ___ Friday.|by|until,for,since|by は「〜までに」(期限)、until は「〜までずっと」
+Why don't we ___ tennis?|play|playing,to play,played|Why don't we+原形「〜しませんか」
+Be ___ to your friends.|kind|kindly,kindness,kinds|be の後は形容詞
+She sings very ___.|well|good,nice,better|動詞を説明するのは副詞の well
+I know ___ she is kind.|that|but,or,if she|that「〜ということ」。後に主語+動詞が続く
+We are looking ___ our lost dog.|for|at,after,in|look for「〜をさがす」。look at「見る」、look after「世話をする」
+___ is the second month of the year.|February|January,March,April|月の名前はつづりまで覚えよう
+Your father is a doctor, ___ he?|isn't|doesn't,is,wasn't|付加疑問文。前が肯定なら、後ろは否定の短縮形
+You can swim, ___ you?|can't|don't,can,aren't|助動詞の文の付加疑問文は、助動詞をくり返す
+You didn't go there, ___ you?|did|didn't,do,were|前が否定なら、後ろは肯定
+My parents love ___.|me|I,my,mine|動詞の後は目的格
+This bike is not mine. It's ___.|hers|her,she,she's|hers「彼女のもの」。後に名詞が続かない
+Is this ___ umbrella?|your|you,yours,you're|後に名詞が続くので所有格
+___ far is it from here to the station?|How|What,Which,Where|距離をたずねるのは How far
+How ___ is this bridge? — About 200 meters.|long|far,much,many|物の長さや、かかる時間は How long
+___ is the post office? — It's next to the bank.|Where|When,What,Who|場所をたずねている
+___ he was tired, he finished his homework.|Though|Because,But,If|though「〜だけれども」。but は文の頭で二文をつなげない
+She went out without ___ goodbye.|saying|say,said,to say|前置詞 without の後は動名詞「〜しないで」
+How about ___ lunch together?|having|have,to have,had|How about 〜ing?「〜するのはどうですか」
+The language ___ in Brazil is Portuguese.|spoken|speaking,is spoken,speaks|過去分詞が前の名詞を説明。文の動詞は is
+I know a girl ___ father is a pilot.|whose|who,which,that|所有を表す関係代名詞。「父親がパイロットの少女」
+He ran as fast as he ___.|could|can,may,must|as 〜 as 人 can の過去の文。ran に合わせて could
+I was surprised ___ see him there.|to|at,for,of|感情の原因を表す不定詞。後に動詞の原形がある
+I was surprised ___ the news.|at|to,with that,for to|後に名詞があるので at
+Please wait here ___ I come back.|until|by,during,for|until「〜するまでずっと」。後に主語+動詞
+He bought a ___ car because it was cheap.|used|using,use,to use|used car「中古車」
+My sister has never ___ abroad.|been|gone to,been to,go|abroad は副詞なので to は不要
+I have an uncle ___ in London.|who lives|who live,which lives,he lives|先行詞が三人称単数なので lives
+It has been cold ___ last week.|since|for,from,by|始まった時点を表すのは since
+The sun sets in the ___.|west|east,north,south|日は東(east)からのぼり、西(west)にしずむ
+Tom swims the ___ of the five.|fastest|faster,fast,most fast|of+数「〜の中で」は最上級
+Will you close the door? — ___|Sure.|Not at all.,Yes, please.,No, thank you.|「いいですよ」と引き受ける返事
+There isn't ___ milk in the bottle.|any|some,many,a few|否定文では any「少しも〜ない」
+Go down this street, ___ you'll find the shop on your left.|and|or,but,so|命令文, and 〜「そうすれば」
+Let's play outside ___ it is sunny tomorrow.|if|though,before,that|if「もし〜なら」
+I'm afraid this seat is ___.|taken|taking,take,to take|「この席はふさがっています」
+Nancy is interested ___ Japanese history.|in|at,for,on|be interested in「〜に興味がある」
+This story was ___ for me to understand.|easy|easily,ease,easier than|be動詞の後は形容詞
+Can I ___ your phone?|use|lend,talk,speak|その場で使わせてもらうときは use。lend は「貸す」
+There are many ___ on the desk.|dictionaries|dictionary,a dictionary,dictionary's|many の後は複数形。y を i に変えて es
+I need some ___ about the trip.|information|informations,an information,informationes|information は数えられない名詞で、複数形にしない
+The concert will ___ next Friday.|be held|hold,holding,to hold|助動詞のある受け身は「助動詞+be+過去分詞」
+Your homework must ___ by tomorrow.|be finished|finish,finished,be finishing|「終えられなければならない」。must be+過去分詞
+What are you waiting ___?|for|to,at,on|wait for「〜を待つ」。疑問文でも for を残す
+I'm ___ I'm late.|sorry that|glad that,think that,know that|be sorry that「〜してすみません」
+I'm ___ our team won the game.|glad that|sorry that,think that,afraid of|be glad that「〜してうれしい」
+Let's ask ___ us with the work.|her to help|her help to,to her help,to help her|ask 人 to 動詞の原形
+I'll call you when I ___ home.|get|will get,got,was getting|時を表す when の中は、未来のことも現在形
+The cat ___ blue eyes is mine.|which has|which have,who has,has|物や動物は which。先行詞が単数なので has
+One of my friends ___ from Canada.|is|are,am,be|One of+複数名詞は単数あつかい
+What was he ___ when you saw him?|doing|do,did,to do|過去進行形の疑問文
+People think ___ in different countries.|differently|different,difference,more different|動詞 think を説明する副詞
+The news was ___ to everyone.|surprising|surprised,surprise,surprisingly|物事が「驚くべき」は surprising、人が「驚いた」は surprised
+May I try this jacket ___?|on|in,off,out|try on「試着する」
+This is the park ___ visited last week.|we|which,that,has|関係代名詞の省略。「私たちが訪れた公園」
+___ bag is this? — It's Ken's.|Whose|Who,Which one,How|持ち主をたずねるのは Whose+名詞
+My uncle made a chair ___ me.|for|to,at,of|make、buy は for、give、show は to
+She has lived here ___ she was ten.|since|for,when,until|since+主語+過去形「〜してから」
+I have been ___ abroad many times.|(何も入れない)|to,in,at|abroad は副詞なので前置詞はいらない`;
+// 整序 日本語|英文(/で区切る)
+const SEIJO=`私の夢は医者になることです。|My/dream/is/to be/a doctor.
+この箱は私には重すぎて運べません。|This box/is/too heavy/for me/to carry.
+彼に何と言えばよいかわかりません。|I/don't know/what/to say/to him.
+この本はあの本より難しいです。|This book/is/more/difficult/than/that one.
+あなたは今までに富士山に登ったことがありますか。|Have/you/ever/climbed/Mt. Fuji?
+私の父は私にもっと勉強するように言いました。|My father/told/me/to/study/harder.
+あそこで走っている少年は私の弟です。|The boy/running/over there/is/my brother.
+これは祖母が作ったケーキです。|This/is/the cake/that/my grandmother/made.
+彼女がどこに住んでいるか知っていますか。|Do you/know/where/she/lives?
+私たちにとって早く起きることは大切です。|It/is/important/for us/to get up/early.
+この部屋は毎日そうじされます。|This room/is/cleaned/every/day.
+私は3年間英語を勉強しています。|I/have/studied/English/for/three years.
+何か冷たい飲み物をください。|Please/give/me/something/cold/to drink.
+もし私が鳥なら、空を飛べるのに。|If/I/were/a bird,/I could/fly/in the sky.
+その知らせは彼らを悲しませました。|The news/made/them/sad.
+彼は私の兄と同じくらい背が高い。|He/is/as/tall/as/my brother.
+私は母が夕食を作るのを手伝いました。|I/helped/my mother/cook/dinner.
+私たちの市には訪れる場所がたくさんあります。|Our city/has/many/places/to visit.
+机の上に2冊の本があります。|There/are/two books/on/the desk.
+窓を開けていただけませんか。|Could/you/open/the window,/please?
+私はあなたにまた会えるのを楽しみにしています。|I'm/looking/forward/to seeing/you/again.
+彼女は1時間ずっとピアノをひいています。|She/has/been/playing/the piano/for an hour.
+これは世界中で読まれている本です。|This is/a book/read/all over/the world.
+彼はとても疲れていたので早く寝ました。|He was/so/tired/that/he/went to bed/early.
+私はこの歌を聞くたびに祖父を思い出します。|This song/always/reminds/me/of/my grandfather.
+明日は何時に会いましょうか。|What/time/shall/we/meet/tomorrow?
+私は姉にもらった時計を使っています。|I use/the watch/which/my sister/gave/me.
+だれがこの絵をかいたか教えてください。|Please/tell/me/who/painted/this picture.
+彼は車を運転できる年齢です。|He/is/old/enough/to drive/a car.
+あなたはどのくらい日本にいますか。|How/long/have/you/been/in Japan?
+私にとって数学は一番おもしろい教科です。|Math/is/the most/interesting/subject/for me.
+外国語を話すことは簡単ではありません。|Speaking/a foreign language/is/not/easy.`;
+// 書きかえ もとの文|書きかえた文(#が空らん)|答え(,区切り /は別解)|解説
+const KAKI=`My brother likes soccer very much.|My brother is a big # # soccer.|fan,of|be a big fan of 〜「〜の大ファンだ」
+Let's play tennis.|# # play tennis?|Shall,we|Shall we 〜?「〜しましょうか」
+Don't run here.|You # # run here.|must/should,not|禁止を表す Don't 〜 は must not 〜 に書きかえられる
+You must study hard.|You # # study hard.|have/need,to|must は have to にほぼ書きかえられる
+I can swim.|I am # # swim.|able,to|be able to 〜「〜できる」
+She plays the piano well.|She is # # playing the piano.|good,at|be good at 〜ing「〜するのが上手だ」
+To read books is fun.|# books is fun.|Reading|不定詞の名詞的用法は動名詞に書きかえられる
+Swimming in this river is dangerous.|It is dangerous # # in this river.|to,swim|It is 〜 to …「…することは〜だ」
+They speak English in Australia.|English # # in Australia.|is,spoken|能動態から受け身へ
+My father took this picture.|This picture was # # my father.|taken,by|take - took - taken
+Who wrote this letter?|Who # this letter # by?|was,written|疑問文の受け身
+I'm so tired that I can't walk.|I'm # tired # walk.|too,to|so 〜 that … can't = too 〜 to …
+He was kind enough to help me.|He was # kind # he helped me.|so,that|so 〜 that …「とても〜なので…」
+Ken is taller than Tom.|Tom is not # tall # Ken.|as/so,as|not as 〜 as …「…ほど〜ない」
+Mt. Fuji is the highest mountain in Japan.|Mt. Fuji is higher than # other # in Japan.|any,mountain|最上級の内容を比較級で表す
+No other student in my class runs as fast as Mike.|Mike runs the # # my class.|fastest,in|「クラスでいちばん速く走る」
+It started to rain yesterday, and it is still raining.|It has # raining # yesterday.|been,since|現在完了進行形「ずっと〜し続けている」
+I came to Osaka five years ago. I still live here.|I have # in Osaka # five years.|lived,for|現在完了の継続
+I lost my key, and I don't have it now.|I # # my key.|have,lost|現在完了の結果
+This is my first visit to Kyoto.|I have # # to Kyoto before.|never,been|「一度も行ったことがない」
+Look at the boy. He is playing the guitar.|Look at the boy # is # the guitar.|who/that,playing|関係代名詞で2つの文をつなぐ
+This is a letter. My uncle wrote it.|This is a letter # by my uncle.|written|過去分詞が名詞を説明する
+I have a friend. She lives in Canada.|I have a friend # # in Canada.|who/that,lives|主格の関係代名詞。動詞の形にも注意
+Where does he live? I don't know.|I don't know where # #.|he,lives|間接疑問は主語+動詞の順
+What is this? Do you know?|Do you know # # is?|what,this|間接疑問
+My mother said to me, "Clean your room."|My mother # me # clean my room.|told,to|tell 人 to 〜「人に〜するように言う」
+Please carry this bag.|Will # carry this bag?|you|Will you 〜?「〜してくれませんか」
+When I heard the news, I was happy.|The news # me #.|made,happy|make 人 形容詞「人を〜にする」
+If you get up early, you can see the sunrise.|# up early, # you can see the sunrise.|Get,and|命令文, and 〜「…しなさい、そうすれば〜」
+If you don't hurry, you will be late.|Hurry up, # you will be late.|or|命令文, or 〜「さもないと〜」
+I don't have a computer, so I can't send an e-mail.|If I # a computer, I # send an e-mail.|had,could|仮定法過去
+I'm sorry I can't speak French.|I wish I # # French.|could,speak|I wish+過去形
+Ken likes music. Mary likes music, too.|# Ken # Mary like music.|Both,and|both A and B
+My aunt gave me this bag.|My aunt gave this bag # #.|to,me|give 人 物 = give 物 to 人
+How about going shopping?|Why # we # shopping?|don't,go|Why don't we 〜?「〜しませんか」
+I like summer the best of all seasons.|Summer is my # #.|favorite,season|favorite「いちばん好きな」
+There are seven days in a week.|A week # seven days.|has|There is/are の文を have で言いかえる
+He went to the park and played soccer there.|He went to the park # # soccer.|to,play|目的を表す不定詞「〜するために」
+I have no homework today.|I don't have # homework today.|any|no = not 〜 any
+I know his age.|I know how # he is.|old|年齢は how old
+I know her address.|I know # she lives.|where|間接疑問で言いかえる
+This is a German car.|This is a car # in Germany.|made|過去分詞が car を説明する
+He never watches TV.|He does not watch TV # all.|at|not 〜 at all「全く〜ない」
+She is the tallest girl in our class.|She is taller than any # girl in our class.|other|比較級+than any other+単数名詞
+Mike swims faster than any other boy in his school.|Mike is the fastest # in his school.|swimmer|swim → swimmer「泳ぐ人」
+My father bought me a watch.|My father bought a watch # me.|for|buy は for、give や show は to
+Mr. Smith teaches us English.|Mr. Smith teaches English # us.|to|teach 物 to 人
+Don't be late.|You must # be late.|not|禁止の言いかえ
+Let's have lunch.|# we have lunch?|Shall|Let's 〜 = Shall we 〜?
+My uncle built this house.|This house was # by my uncle.|built|build - built - built
+My room is smaller than yours.|Your room is # than mine.|bigger/larger|反対の意味の語を使う
+This question is easier than that one.|That question is more # than this one.|difficult|easy の反対は difficult
+I was very busy, so I couldn't help him.|I couldn't help him # I was very busy.|because|so「だから」と because「なぜなら」
+It is not necessary to hurry.|You don't # to hurry.|have/need|don't have to「〜する必要はない」
+I like dogs better than cats.|I like dogs more # cats.|than|better than と同じ意味
+She can cook well.|She is a good #.|cook|cook には「料理をする人」の意味もある(cooker は調理器具)
+It rained a lot last month.|We # a lot of rain last month.|had|have rain「雨が降る」
+Shall we go by bus?|How about # a bus?|taking|How about 〜ing?
+He went to bed after he finished his homework.|He finished his homework # he went to bed.|before|after と before の言いかえ
+I'll be free tomorrow.|I'll have # to do tomorrow.|nothing|nothing to do「することが何もない」
+What is the name of this flower in English?|What do you # this flower in English?|call|call A B の B をたずねる
+I got a letter from my friend.|I # a letter from my friend.|received|get = receive「受け取る」
+My brother loves Japanese comics.|My brother is a big # of Japanese comics.|fan/lover|be a fan of「〜の大ファン」
+Speaking is one thing, and writing is another.|Speaking is # from writing.|different|A is one thing, and B is another「AとBは別のことだ」
+Do you know her address?|Do you know where she #?|lives|間接疑問。主語が she なので s を忘れない
+As it was very hot, I couldn't sleep.|It was # hot that I couldn't sleep.|so|so 〜 that …「とても〜なので…」
+Do you know the boy with a red cap?|Do you know the boy who # a red cap?|has/wears|with「〜を持った、身につけた」
+I met Tom while I was staying in Tokyo.|I met Tom # my stay in Tokyo.|during|while+主語+動詞=during+名詞
+This temple is about 500 years old.|This temple was # about 500 years ago.|built|「築500年」=「500年前に建てられた」
+If you don't help me, I can't move this desk.|I can't move this desk # your help.|without|without「〜なしでは」
+Did you go to Kobe by car?|Did you # to Kobe?|drive|drive「車で行く」。Did の後は原形
+Can you go to school on foot?|Can you # to school?|walk|walk「歩いて行く」
+She went to Hawaii by plane.|She # to Hawaii.|flew|fly - flew - flown「飛行機で行く」
+His sister went to London and she isn't here now.|His sister has # to London.|gone|have gone to「行ってしまって、今いない」
+Mr. Kato is our English teacher.|Mr. Kato # us English.|teaches|主語が三人称単数なので es
+It is easy for me to make a cake.|# a cake is easy for me.|Making|It is 〜 to … を動名詞の主語で書きかえる
+My mother is a good singer.|My mother sings #.|well|good(形容詞)と well(副詞)
+I can't eat any more.|I have had #.|enough|have had enough「もう十分いただいた」
+These questions are easy to answer.|# is easy to answer these questions.|It|It is 〜 to …「…することは〜だ」
+My parents went to Nagoya. They are still there.|My parents have # to Nagoya.|gone|have gone to「行ってしまって、今いない」。have been to は「行ったことがある」
+Ms. Mori is a math teacher at this school.|Ms. Mori # math at this school.|teaches|「〜の先生だ」=「〜を教えている」`;
+// 会話 会話文(/で行がえ、___が空らん)|正解|ほか|解説
+const KAIWA=`A: ___ / B: I have a headache.|What's wrong?|How about you?,What time is it?,Whose bag is this?|「どうしましたか」。相手の具合をたずねる
+A: May I help you? / B: ___ I'm looking for a sweater.|Yes, please.|No, thank you.,You're welcome.,Here you are.|店での会話。「セーターをさがしています」と続くので Yes, please.
+A: May I help you? / B: No, thank you. ___|I'm just looking.|I want this one.,It's five dollars.,That's too bad.|「見ているだけです」
+A: How much is this cap? / B: ___|It's twenty dollars.|It's two years old.,I like it.,It's Tuesday.|値段をたずねている
+A: Can I try this on? / B: ___|Sure. The fitting room is over there.|No, I can't.,Yes, you do.,It's yours.|try on「試着する」
+A: Hello. This is Ken. May I speak to Mary? / B: ___|Speaking.|Yes, I am Mary's.,I'm fine.,Who is Mary?|電話で「私です」は Speaking.
+A: May I speak to Tom, please? / B: Sorry, he is out now. ___|Can I take a message?|Can I try it on?,How do you do?,May I help him?|「伝言をお受けしましょうか」
+A: Excuse me. How can I get to the station? / B: ___|Go straight and turn left at the bank.|It's five hundred yen.,I got it yesterday.,By my father.|道をたずねる会話
+A: How long does it take to get there? / B: ___|About ten minutes.|Ten kilometers.,Every ten minutes.,At ten o'clock.|かかる時間をたずねている
+A: Thank you for your help. / B: ___|You're welcome.|That's too bad.,I'm sorry.,Never mind you.|お礼への返事
+A: I failed the test. / B: ___|That's too bad.|Congratulations!,You're welcome.,Good idea.|「それは残念ですね」
+A: I passed the exam! / B: ___|Congratulations!|That's too bad.,Take care.,I'm sorry to hear that.|「おめでとう」
+A: Would you like some more tea? / B: ___ I'm full.|No, thank you.|Yes, please.,Yes, I would.,Of course.|「おなかがいっぱい」と続くので断る
+A: Shall we go to the movies? / B: ___|Yes, let's.|Yes, we are.,No, I didn't.,Yes, you may.|Shall we 〜? への返事は Yes, let's. / No, let's not.
+A: Shall I carry your bag? / B: ___|Yes, please.|Yes, let's.,Yes, I shall it.,No, you aren't.|「かばんを運びましょうか」と申し出ている
+A: Do you mind if I open the window? / B: ___|Not at all.|Yes, I do. Please open it.,No, you don't.,You're right.|mind は「いやだと思う」。Not at all.「全くかまいません」
+A: How often do you play tennis? / B: ___|Twice a week.|For two hours.,Two years ago.,With my brother.|頻度をたずねている
+A: Why were you late? / B: ___|Because I missed the bus.|By bus.,At nine o'clock.,To the school by bus.|Why には Because で答える
+A: I think this movie is great. How about you? / B: ___|I think so, too.|I'm fine, thank you.,You did it.,So do it.|相手に同意する表現
+A: I'm going to visit Okinawa this summer. / B: ___|Sounds great!|You're welcome.,That's too bad.,It was fun.|「いいですね」
+A: Excuse me, does this bus go to the zoo? / B: ___ Take Bus No. 5.|No, it doesn't.|Yes, it does.,No, I don't.,Yes, you can.|「5番のバスに乗ってください」と続くので No
+A: Could you say that again? / B: ___|Sure. Listen carefully.|No, I didn't say.,Yes, I could.,That's all.|聞き返された場面
+A: Which would you like, juice or milk? / B: ___|Juice, please.|Yes, I would.,No, thank you, juice.,I like better.|どちらかを答える。Yes / No では答えない
+A: You look tired. / B: ___|I didn't sleep well last night.|I look at you.,You're welcome.,It looks good on you.|「疲れているようですね」への返事
+A: Don't you like natto? / B: ___ I eat it every day.|Yes, I do.|No, I don't.,Yes, I don't.,No, I do.|否定の疑問文でも、好きなら Yes と答える
+A: See you tomorrow. / B: ___|See you.|Nice to meet you.,How are you?,Yes, I see it.|別れのあいさつ`;
+// 長文 題|本文(段落は/)|語注 のあと、設問: 問題|正解|ほか|解説(空行で区切る)
+const CHOBUN=`Yuka's Summer in Canada|Yuka is a junior high school student in Osaka. Last summer, she stayed with a family in Canada for two weeks. She was excited, but she was also worried about her English. / On the first day, Emma, her host sister, talked to her very fast. Yuka could not understand her. She felt sad and stayed in her room after dinner. Then Emma knocked on the door and said slowly, "I'm sorry. Let's cook together tomorrow." / The next day, they made okonomiyaki. Yuka used easy words and her hands to show how to cook it. Everyone in the family said, "It's delicious!" Yuka was very happy. / Yuka learned an important thing. Speaking perfect English is not necessary. The most important thing is trying to communicate.|host sister ホームステイ先の姉妹 / knock ノックする / perfect 完ぺきな
+How long did Yuka stay in Canada?|For two weeks.|For two months.,For one week.,For a year.|1段落。stayed ... for two weeks
+Why did Yuka feel sad on the first day?|Because she couldn't understand Emma's English.|Because the dinner was not good.,Because Emma didn't talk to her.,Because she lost her dictionary.|2段落。エマの話すのが速く、理解できなかった
+What did Yuka use to show how to cook okonomiyaki?|Easy words and her hands.|A computer.,A Japanese cookbook.,Only pictures.|3段落。used easy words and her hands
+本文の内容と合っているものは?|Emma spoke slowly when she came to Yuka's room.|Yuka spoke perfect English from the first day.,Emma's family didn't like okonomiyaki.,Yuka cooked okonomiyaki alone.|2段落の said slowly と合う
+What did Yuka learn?|Trying to communicate is the most important.|Cooking is easier than English.,Speaking fast is important.,Going abroad is dangerous.|最後の段落が、筆者の伝えたいこと
+
+The Old Umbrella|Ken's grandfather had an old blue umbrella. He used it for more than thirty years. When it broke, he always repaired it by himself. / One rainy day, Ken said to him, "Why don't you buy a new one? Umbrellas are cheap now." His grandfather smiled and said, "Your grandmother gave this to me when we were young. When I use it, I remember her." / Ken looked at his own room that night. There were many things he bought and did not use. He felt a little sorry. / The next weekend, Ken's bag was broken. He did not go to the store. He took the bag to his grandfather and said, "Can you teach me how to repair it?" His grandfather looked very happy.|repair 修理する / broke, broken こわれた / cheap 安い
+Who gave the umbrella to Ken's grandfather?|Ken's grandmother.|Ken.,Ken's mother.,A friend from school.|2段落。Your grandmother gave this to me
+Why didn't Ken's grandfather buy a new umbrella?|Because the old one was a special present.|Because he had no money.,Because he didn't like blue.,Because it was not raining.|妻からもらった大切な物だから
+How did Ken feel when he looked at his room?|A little sorry.|Very proud.,Very excited.,Angry at his grandfather.|3段落。He felt a little sorry.
+What did Ken do when his bag was broken?|He asked his grandfather to teach him how to repair it.|He bought a new one at the store.,He threw it away.,He gave it to his grandmother.|4段落。買わずに直し方を習った
+本文の内容と合っていないものは?|Ken's grandfather used the umbrella for only three years.|The umbrella was blue.,Ken had many things he didn't use.,Ken's grandfather could repair things.|30年より長く使っていた(more than thirty years)
+
+Plastic and the Sea|We use many plastic things every day. Plastic is light, strong and cheap. It is very useful, but it is also a big problem for the sea. / Plastic bags and bottles thrown away in towns are carried to the sea by rivers. Plastic does not disappear easily. It breaks into very small pieces. Fish and birds eat them because they look like food. Some of these animals become sick and die. / What can we do? Many people now bring their own bags when they go shopping. Some schools have started using bottles that students can fill with water again. / These are small actions. However, if everyone does them, the sea will be cleaner. We should start with something we can do today.|disappear なくなる / piece 小さなかけら / fill 満たす / action 行動
+Which is NOT said about plastic?|It is heavy.|It is strong.,It is cheap.,It is useful.|light(軽い)と書かれている
+How is plastic carried to the sea?|By rivers.|By fish.,By ships only.,By birds.|2段落。carried to the sea by rivers
+Why do fish and birds eat small pieces of plastic?|Because they look like food.|Because they are delicious.,Because people give them to animals.,Because they are good for their health.|2段落。look like 〜「〜のように見える」
+What have some schools started?|Using bottles again and again.|Selling plastic bags.,Cleaning rivers every day.,Keeping fish.|3段落。水を入れ直せるボトル
+筆者がいちばん伝えたいことは?|We should start with small things we can do.|We must stop shopping.,Only schools can solve the problem.,Plastic is not useful at all.|最後の段落。小さな行動でも、みんながすれば変わる
+
+A Dialogue about Club Activities|Yuta: Hi, Lisa. Which club are you going to join? / Lisa: I haven't decided yet. In my country, we can join different clubs in different seasons. I played basketball in winter and tennis in spring. / Yuta: Really? In Japan, most students belong to one club for almost three years. / Lisa: Isn't it hard to do the same thing for such a long time? / Yuta: Sometimes it is. But we can become good friends and improve our skills. I've been in the brass band since last April, and I practice every day except Wednesday. / Lisa: That's great. I've never played an instrument, but I want to try. Can I visit your club? / Yuta: Of course! We're practicing in the music room today after school. The concert is next month, so everyone is working hard.|belong to 〜に所属する / except 〜を除いて / instrument 楽器
+What did Lisa do in winter in her country?|She played basketball.|She played tennis.,She joined a brass band.,She went skiing.|冬はバスケットボール、春はテニス
+When does Yuta NOT practice?|On Wednesdays.|On Mondays.,On weekends only.,In April.|except Wednesday「水曜日を除いて」
+What does Lisa think at first about joining one club for a long time?|It may be hard.|It is easy.,It is not allowed.,It is boring for Yuta.|Isn't it hard …?「大変じゃないの?」
+What will Lisa probably do after school today?|Go to the music room.|Play tennis with Yuta.,Go home early.,Buy an instrument.|部活を見に行きたいと言い、今日は音楽室で練習がある
+本文の内容と合っているものは?|Yuta's band will have a concert next month.|Lisa has played the piano for three years.,Yuta joined the band last week.,Lisa has already decided on her club.|最後のせりふ。The concert is next month
+
+Learning from a Small Restaurant|Last fall, I worked at a small restaurant near my school for three days. It was part of our career day program. / On the first day, I washed dishes and cleaned tables. I thought, "This is boring." Ms. Tanaka, the owner, said nothing and cleaned every table again after me. / I asked her why. She said, "A table is the first thing people touch. If it is not clean, they can't enjoy the food." I was surprised. I had thought only about finishing my work quickly. / After that, I cleaned the tables more carefully. On the last day, an old man said to me, "This table is always so clean. Thank you." I was glad to hear that. / Now I believe that every small job is important because there is someone who is helped by it.|career day 職場体験の日 / owner 経営者 / touch 触れる / quickly すばやく
+How many days did the writer work at the restaurant?|Three days.|One day.,Five days.,Three weeks.|1段落。for three days
+Why did Ms. Tanaka clean the tables again?|Because they were not clean enough.|Because she had nothing to do.,Because an old man asked her.,Because the writer was absent.|3段落。きれいでないと食事を楽しめない、と話している
+How did the writer change after the talk with Ms. Tanaka?|The writer cleaned the tables more carefully.|The writer stopped working.,The writer worked faster than before.,The writer started cooking.|4段落。more carefully
+Who thanked the writer on the last day?|An old man.|Ms. Tanaka.,A teacher.,A student.|4段落
+What does the writer believe now?|Every small job is important.|Washing dishes is boring.,Work should be finished quickly.,Only owners should clean tables.|最後の段落
+
+Green River Clean-up Day|Let's make our river beautiful again! We need your help. / Date: Saturday, April 10, 2027 / Time: 9:00 AM – 11:30 AM (Please come by 8:45.) / Place: Green Park, near the south gate / Who can join: Anyone over ten years old. Children under ten must come with a parent. / What to bring: gloves and something to drink. We will give you trash bags. / After cleaning, we will have a small picnic. Free sandwiches for everyone! / If it rains, the event will be held on the next day. / To join, send us an e-mail by April 3. You don't have to pay any money.|gloves 手ぶくろ / trash bag ごみ袋|f
+What time should people come?|By 8:45.|By 9:15.,By 11:30.,By 12:00.|Please come by 8:45. と書かれている
+What do people have to bring?|Gloves and a drink.|Trash bags.,Sandwiches.,Money.|ごみ袋とサンドイッチは主催者が用意する
+Who needs to come with a parent?|A nine-year-old boy.|A twelve-year-old girl.,A high school student.,Everyone who joins.|Children under ten は「10歳未満」
+What will happen if it rains on April 10?|The event will be held on Sunday.|The event will start at noon.,Only the picnic will be held.,People will clean the park gate.|the next day は土曜日の次の日なので日曜日
+
+City Museum Guide|Welcome to City Museum! / Open: 10:00 AM – 5:00 PM (Fridays: 10:00 AM – 8:00 PM) / Closed: Mondays / Ticket prices: Adults 800 yen, Students 400 yen, Children under six Free / Groups of ten or more people can get 100 yen off each ticket. / Special event: "Make Your Own Cup" on the second floor. It starts at 1:00 PM and at 3:00 PM on Saturdays and Sundays. It takes one hour and costs 500 yen. / Rules: You can take pictures, but don't use a flash. Please don't eat or drink in the rooms. There is a cafe on the first floor.|price 値段 / 〜 yen off 〜円引き / flash フラッシュ|f
+When can you visit the museum at 7:00 PM?|On Fridays.|On Mondays.,On Saturdays.,On Sundays.|夜8時まで開いているのは金曜日だけ
+How much do two adults and one student pay?|2,000 yen.|1,200 yen.,1,600 yen.,2,400 yen.|800×2+400=2000円
+What time does the last "Make Your Own Cup" event finish?|At 4:00 PM.|At 2:00 PM.,At 3:00 PM.,At 5:00 PM.|午後3時に始まり、1時間かかる
+What can people do in the museum rooms?|Take pictures without a flash.|Eat lunch.,Drink coffee.,Buy a cup of tea.|写真はとれるが、フラッシュは禁止
+
+After-school Time of Four Students|We asked four students, "What do you usually do after school?" / NOAH: I go to the skate park with my brother three times a week. When it rains, we play video games at home. / LILY: I work at my aunt's flower shop on Fridays. I'm saving money to buy a camera. On other days, I do my homework at the library. / RIN: I have dance lessons every day except Tuesday. I practice hard because I want to dance on a big stage. / OMAR: I cook dinner for my family because my parents come home late. My sister says my soup is better than our mother's!|save money お金をためる / except 〜を除いて / stage 舞台|f
+本文の内容と一致しているものは?|Lily wants to buy a camera.|Noah goes to the skate park every day.,Rin has a dance lesson on Tuesdays.,Omar's parents cook dinner every day.|I'm saving money to buy a camera
+本文の内容と一致しているものは?(2)|Omar's sister likes his soup.|Lily works at a library.,Noah doesn't have a brother.,Rin doesn't practice hard.|妹(姉)は、母のスープよりおいしいと言っている
+What does Noah do when it rains?|He plays video games.|He goes to the skate park.,He goes to the flower shop.,He has dance lessons.|When it rains, we play video games
+What is the reading mainly about?|What students do after school.|How to save money.,Popular jobs for students.,Why lessons are important.|最初の質問文が全体のテーマを示す
+
+The Lost Notebook|Ken: Hi, Amy. You look worried. [ A ] / Amy: I can't find my science notebook. I need it for tomorrow's test. / Ken: Oh, no. [ B ] / Amy: I had it in the library at lunch time. / Ken: Then let's go there now. [ C ] / Amy: It's blue, and it has a picture of a cat on it. / (In the library) / Ken: I don't see it on the desks. Let's ask Ms. Hill. / Amy: Excuse me, Ms. Hill. Did you find a blue notebook? / Ms. Hill: Yes, a boy brought it here. [ D ] / Amy: Yes, it is! Thank you so much. / Ken: I'm happy to hear that. / Amy: You really helped me, Ken. [ E ] / Ken: That sounds good! I'm hungry.|worried 心配そうな|d
+#会話|What's the matter?;When did you last see it?;What does it look like?;Is this yours?;How about eating ice cream together?|A は心配している相手への質問。B の後は昼休みに図書館で持っていたという答え。C の後は見た目の説明。D には Yes, it is! と答えている。E は食べ物のさそい
+Why does Amy need her notebook?|Because she has a test tomorrow.|Because it is Ken's.,Because the library is closed.,Because she will draw a cat.|I need it for tomorrow's test
+Where was Amy at lunch time?|In the library.|In the science room.,At home.,In Ms. Hill's car.|昼休みは図書館にいた
+Who brought the notebook to Ms. Hill?|A boy.|Ken.,Amy.,A girl.|a boy brought it here
+What are Ken and Amy probably going to do next?|Eat something together.|Look for a cat.,Take the science test.,Go back to the library.|アイスを食べようとさそい、ケンは賛成した
+
+Let's Make Curry|Hana: Mom's birthday is this Sunday. [ A ] / Leo: That's a good idea! But I have never cooked before. / Hana: Don't worry. Curry is easy to make. / Leo: OK. [ B ] / Hana: We need carrots, onions, potatoes and meat. We already have rice. / Leo: Then let's go to the supermarket. [ C ] / Hana: On Saturday afternoon. I have soccer practice in the morning. / Leo: I see. Does Mom like hot curry? / Hana: No, she doesn't. [ D ] / Leo: Really? I'm glad to hear that because I don't like hot food, either. / Hana: And after dinner, let's give her flowers. / Leo: Great! [ E ] / Hana: Yes, I'm sure she will.|onion たまねぎ / hot 辛い|d
+#会話|Shall we cook dinner for her?;What do we need to buy?;When can you go?;She likes sweet curry.;I hope she will be happy.|A は That's a good idea! と続く提案。B の後は材料。C の後は曜日。D は辛いのがきらいという説明の続き。E には「きっとそうなる」と答えている
+What do they already have?|Rice.|Meat.,Carrots.,Potatoes.|We already have rice
+What will Hana do on Saturday morning?|Practice soccer.|Go to the supermarket.,Cook curry.,Buy flowers.|I have soccer practice in the morning
+Why is Leo glad about their mother's favorite curry?|Because he doesn't like hot food.|Because he likes cooking.,Because it is cheap.,Because it has no meat.|I don't like hot food, either
+When will they give their mother flowers?|On Sunday after dinner.|On Saturday morning.,Before cooking.,On Saturday after dinner.|誕生日は日曜日で、夕食の後にわたす
+
+A New Student from Australia|Mei: Hi, Jack. How is your new school life in Japan? / Jack: It's fun, but some things are new to me. / Mei: [ A ] / Jack: Cleaning time. In my school in Australia, students didn't clean their classrooms. / Mei: I didn't know that. [ B ] / Jack: I think it's good. I began to use my desk more carefully. / Mei: That's nice! By the way, our school festival is next month. / Jack: [ C ] / Mei: We're going to sing on the stage. Can you play any instruments? / Jack: Yes, I've played the piano for eight years. / Mei: Wow! [ D ] / Jack: Me? I'm a little nervous, but I'll try. / Mei: Thank you! Let's practice after school. [ E ] / Jack: It's in Building 2, right? I'll see you there.|instrument 楽器 / nervous 緊張して|d
+#会話|Like what?;What do you think about it?;What will our class do?;Will you play it for our song?;Please come to the music room.|A の後は具体例。B の後は感想。C の後はクラスの出し物。D のたのみに「緊張するけれどやってみる」。E の後は場所の確認
+What was new to Jack?|Cleaning classrooms at school.|Playing the piano.,Singing songs.,Going to school.|オーストラリアの学校では、生徒は教室をそうじしなかった
+How has Jack changed?|He uses his desk more carefully.|He cleans his room every day.,He stopped playing the piano.,He speaks Japanese better.|I began to use my desk more carefully
+How long has Jack played the piano?|For eight years.|For eight months.,Since last month.,Since he came to Japan.|I've played the piano for eight years
+What is Jack going to do at the festival?|Play the piano.|Clean the stage.,Dance.,Make a speech.|歌の伴奏をたのまれて引き受けた
+
+Sota's Volunteer Diary|August 2 / Today was my first day as a volunteer at the city library. I was nervous because I didn't know ( 1 ) there. Ms. Mori showed me how to put books back on the shelves. There were so many books, and it was ( 2 ) than I thought. When I got home, I was very tired. / August 5 / A little girl asked me, "Where are the books about dinosaurs?" I couldn't answer, so we looked for them together. When we found one, she smiled and said, "Thank you!" [it / me / made / very happy]. I decided to ( 3 ) where every kind of book is. / August 9 / It rained hard, so there were only a ( 4 ) visitors. Ms. Mori and I made a poster. We wrote about books we liked in elementary school. I was glad when a boy stopped and read it. / August 16 / Today I read a picture book to ten children. I practiced at home many times, but my voice was too small at first. An old man in the back said kindly, "A little louder, please!" I took a deep breath and tried again. The children laughed a lot at the funny part. / August 20 / Today was my last day. The little girl came back and gave me a ( 5 ). It said, "Thank you for finding my book." Before this summer, I thought working was ( 6 ) for money. Now I think it is also for someone's smile. [ A ]|shelf(shelves) たな / dinosaur 恐竜 / louder もっと大きな声で / breath 息|p
+( 1 ) に入る語は?|anyone|everything,someone's,nobody|not 〜 anyone「だれも〜ない」。知り合いがいなかった
+( 2 ) に入る語は?|harder|hard,easy,hardest|後に than があるので比較級
+( 3 ) に入る語は?|learn|forget,sell,write|どこにどんな本があるかを「覚えよう」と決めた
+( 4 ) に入る語は?|few|little,many,much|a few+数えられる名詞。only a few「ほんの少しの」
+( 5 ) に入る語は?|letter|book,poster,camera|It said, "Thank you …"「〜と書いてあった」と続く
+( 6 ) に入る語は?|only|never,not,still|後の also と対応する。「お金のためだけ」
+#整序|それは私をとてもうれしくさせました。|It/made/me/very happy.|make 人 形容詞「人を〜にする」
+Why was Sota tired on August 2?|He put many books back on the shelves.|He walked to a mountain.,He read to children.,He made a big poster.|8月2日。本をたなにもどす仕事が大変だった
+What did Sota and Ms. Mori write about on the poster?|Books they liked when they were children.|Rules of the library.,Books about dinosaurs.,The weather.|8月9日。小学生のころ好きだった本
+What did the old man want Sota to do?|Speak in a bigger voice.|Read another book.,Sit down.,Stop reading.|A little louder, please!
+[ A ] に入る文は?|I want to be a volunteer again next summer.|I will never go to the library again.,I don't like reading to children.,I want to make a lot of money.|よい経験だったという流れに合うもの
+○か×か:Sota は初日、不安な気持ちだった。|○|×|I was nervous
+○か×か:女の子がさがしていたのは、動物園の本だった。|×|○|dinosaurs は「恐竜」
+○か×か:8月9日は、図書館を訪れる人が多かった。|×|○|大雨で、訪れた人は少なかった
+○か×か:Sota は読み聞かせの前に、家で何度も練習した。|○|×|I practiced at home many times
+○か×か:Sota は、働くことについての考えが変わった。|○|×|Before this summer と Now に注目
+
+Smartphones and Us|Many students have smartphones today. They are useful, but they can also take a lot of our time. We asked four students how they use their phones ( 1 ). / YUTO from JAPAN / I leave my phone in the living room when I study. Before that, I looked at it every ten minutes, and I ( 2 ) finished my homework early. Now I can finish it in an hour. If you can't see your phone, you don't think about it. / EMILY from CANADA / My family has a rule. We don't use phones ( 3 ) dinner. At first, my brother and I didn't like it. But now we talk about our day and laugh a lot. I learned that [important / talking / is / face to face]. / ARJUN from INDIA / I use my phone to learn. I take pictures of difficult math questions and send them to my friends. We ( 4 ) each other the answers and the reasons. Teaching others is the best way to understand. / SOFIA from ITALY / I stopped using my phone one hour before bed. Bright light from phones can keep us awake. Now I read a book ( 5 ), and I sleep better. In the morning, I feel ( 6 ) and ready for school. / Phones are not good or bad. [ A ]|take time 時間をとる / face to face 向かい合って / awake 目が覚めて / bright 明るい|p
+( 1 ) に入る語は?|well|good,better than,nice|動詞 use を説明する副詞「うまく」
+( 2 ) に入る語は?|never|always,often,usually|10分ごとに見ていたので、早く終わらなかった
+( 3 ) に入る語は?|during|while,when,between|during+名詞。while の後には主語+動詞が続く
+( 4 ) に入る語は?|tell|speak,say,talk|tell 人 物「人に〜を伝える」
+( 5 ) に入る語は?|instead|either,yet,ago|スマホの「代わりに」本を読む
+( 6 ) に入る語は?|great|tired,sick,angry|よく眠れるので、気分がよい
+#整序|向かい合って話すことは大切です。|Talking/face to face/is/important.|動名詞のかたまりが主語になる
+YUTO の話と一致しないものは?|He studies with his phone on his desk.|He leaves his phone in the living room.,He finishes his homework faster now.,He looked at his phone often before.|勉強中はリビングに置いている
+EMILY の話と一致しないものは?|She liked the family rule from the beginning.|Her family talks a lot at dinner.,She has a brother.,Her family doesn't use phones at dinner.|At first, … didn't like it
+ARJUN の話と一致しないものは?|He asks his teacher every difficult question.|He takes pictures of math questions.,He studies with his friends.,He thinks teaching others is useful.|聞く相手は先生ではなく友人
+SOFIA の話と一致しないものは?|She uses her phone just before sleeping.|She reads a book at night.,She sleeps better now.,She thinks bright light can be bad for sleep.|寝る1時間前に使うのをやめた
+[ A ] に入る文は?|It depends on how we use them.|We should throw them away.,Everyone must buy a new one.,They are only for adults.|「使い方しだいだ」。4人の話のまとめになる
+○か×か:YUTO は、今は宿題を1時間で終えることができる。|○|×|I can finish it in an hour
+○か×か:EMILY の家族は、夕食のときにスマホで写真をとる。|×|○|夕食の間は使わない決まり
+○か×か:ARJUN は、人に教えることが理解につながると考えている。|○|×|Teaching others is the best way to understand
+○か×か:SOFIA は、朝にスマホを使うのをやめた。|×|○|やめたのは、寝る前の1時間
+
+Colors around the World|[1] What color is the sun? Many Japanese children paint it red. However, children in many other countries paint it ( 1 ). They look at the same sun, but they choose different colors. Why does this happen? / [2] Colors have different meanings in different cultures. In China, red is the color of happiness, so it is often ( 2 ) at weddings. In many Western countries, a bride usually wears a white dress. White means something new and clean there. / [3] Words for colors are also interesting. In Japanese, people say "ao" for the traffic light, but it looks green. "Ao" is usually ( 3 ) as "blue" in English. Long ago, the word "ao" had a wider meaning, and [green things / were / called / "ao" / also]. We still say "aoba" for green leaves. / [4] Colors can change how we feel, too. Red catches our eyes quickly. That is one reason ( 4 ) stop signs are red in many countries. Blue often makes people feel calm. Some restaurants use warm colors because they want their food to look more delicious. / [5] So when you talk with people from other countries, remember this. The color you see may be the same, ( 5 ) its meaning may not be. [ A ]|bride 花よめ / traffic light 信号機 / wide 広い / sign 標識 / calm 落ち着いた|p
+( 1 ) に入る語は?|yellow|red,black,the sun|However「しかし」があるので、赤とはちがう色が入る
+( 2 ) に入る語は?|used|using,use,uses|is often used「よく使われる」。受け身
+( 3 ) に入る語は?|translated|translating,translate,to translate|be translated as「〜と訳される」
+( 4 ) に入る語は?|why|what,which,who|reason why 〜「〜する理由」
+( 5 ) に入る語は?|but|so,because,or|色は同じ「だが」意味はちがうかもしれない
+#整序|緑色の物も「あお」とよばれていました。|Green things/were/also/called/"ao".|受け身の文。also は be動詞の後
+What does red mean in China?|Happiness.|Danger only.,Something new and clean.,Sleep.|[2]段落
+Why do some restaurants use warm colors?|To make their food look more delicious.|To make people feel calm.,To save money.,To stop cars.|[4]段落
+What is the reading mainly about?|Different meanings and feelings of colors.|How to paint pictures.,The history of the sun.,Popular restaurants in the world.|全体を通して、色の意味や感じ方のちがいを述べている
+[ A ] に入る文は?|Learning about colors is learning about cultures.|All colors have the same meaning.,We should not use red.,Children must paint the sun blue.|文化によって意味がちがう、という話のまとめ
+○か×か:日本の子どもの多くは、太陽を赤くぬる。|○|×|[1]段落
+○か×か:欧米の多くの国では、花よめはふつう赤いドレスを着る。|×|○|白いドレス([2]段落)
+○か×か:「青葉」という言葉には、昔の「あお」の広い意味が残っている。|○|×|[3]段落
+○か×か:青は、人の気持ちを落ち着かせることが多い。|○|×|Blue often makes people feel calm
+
+One-day Bus Tour in Kobe|8:30 a.m. Meet in front of Osaka Station. / 9:30 – 11:00 a.m. Harbor Walk: Walk along the sea and take pictures. There are street musicians on weekends. / 11:00 a.m. – 12:30 p.m. Lunch in Chinatown: Try many kinds of small dishes. You can choose any shop you like. / 12:30 – 3:00 p.m. Mountain Garden: We'll go up by ropeway. You will have free time to enjoy flowers and the view of the city. / 3:00 – 4:00 p.m. Chocolate Shop: Learn how to make chocolate. You can take it home. / 5:00 p.m. Arrive at Osaka Station. / Price: 6,000 yen (lunch is not included).|ropeway ロープウエー / view ながめ / include ふくむ|f
+Where will you have the longest time?|At the Mountain Garden.|At the Harbor.,In Chinatown.,At the Chocolate Shop.|12:30〜3:00 の2時間半がいちばん長い
+What can you do at the Chocolate Shop?|Make chocolate.|Have lunch.,Listen to music.,See flowers.|Learn how to make chocolate と書かれている
+How long is the tour?|Eight and a half hours.|Seven and a half hours.,Nine and a half hours.,Ten hours.|午前8:30から午後5:00まで
+Which is NOT true about the tour?|You don't have to pay for lunch.|You can choose where to eat.,The tour starts at Osaka Station.,You will go up a mountain.|昼食代はふくまれていないので、別にはらう
+
+The Story of the Bicycle|1817 A German man makes a machine with two wheels. It has no pedals, so people push the ground with their feet. / 1860s Bicycles with pedals become popular in France. But they are heavy and not comfortable. / 1870s Bicycles with a very big front wheel appear. They are fast, but they are dangerous because people sit high above the ground. / 1885 An English man makes a safer bicycle. Its two wheels are almost the same size. More women begin to ride bicycles. / 1888 Tires with air inside are made. Riding becomes much more comfortable. / Today Many people ride bicycles to school, to work, or for their health. They are good for the environment, too. / 20?? Maybe bicycles will talk to us!|wheel 車輪 / pedal ペダル / comfortable 快適な / tire タイヤ|f
+How did people move the first machine in 1817?|By pushing the ground with their feet.|By using pedals.,By using electricity.,By using a horse.|ペダルがなく、足で地面をけった
+Why were bicycles in the 1870s dangerous?|Because people sat in a high place.|Because they were too slow.,Because they had no wheels.,Because they were too small.|sit high above the ground
+How many years did it take to make a safer bicycle after the first machine?|About 70 years.|About 20 years.,About 50 years.,About 120 years.|1885−1817=68年
+What is the reading mainly about?|The history of bicycles.|How to buy a bicycle.,The most popular sport in France.,Women in England.|年代順に、自転車の移り変わりを述べている
+
+E-mails about a Lost Umbrella|To: Mike / Date: June 10 / Subject: Your umbrella? / Hi, Mike. Thank you for coming to my house yesterday. We had so ( 1 ) fun! After you left, I found a black umbrella by the door. It has the letters "M.K." on it. Is it yours? It will rain tomorrow, so you will need it. I ( 2 ) bring it to school, but I have a big bag for the art class tomorrow. Can you come and get it this evening? I'll be home after six. / Yuki / To: Yuki / Date: June 10 / Subject: Thank you! / Hi, Yuki. Yes, it's mine! My grandfather gave it to me, so I was very sad when I couldn't find it. I have two tickets for a basketball game this Saturday. They are from my uncle, but he is too busy ( 3 ) go. Do you want to go with me? The game starts at two. ( 4 ) should we meet, at the station or at the gym? I'll be at your house at six thirty tonight. Tell me then. / Mike|letter 文字 / gym 体育館|p
+( 1 ) に入る語は?|much|many,a lot of,very|so の後で、数えられない fun につくのは much
+( 2 ) に入る語は?|want to|have to,must not,am|「持っていきたいけれど、荷物が多い」という流れ
+( 3 ) に入る語は?|to|for,at,so|too 〜 to …「〜すぎて…できない」
+( 4 ) に入る語は?|Where|When,Who,What|駅か体育館か、場所をたずねている
+Mike のメールの "They are from my uncle" の They が指すものは?|two tickets|two games,his grandparents,black umbrellas|直前の複数の名詞をさがす。「2枚のチケット」
+Why was Mike sad?|He couldn't find his umbrella.|He couldn't go to the game.,His uncle was busy.,It rained a lot.|I was very sad when I couldn't find it
+What will Mike do this evening?|Visit Yuki's house.|Go to a basketball game.,Bring a big bag to school.,Buy an umbrella.|I'll be at your house at six thirty tonight
+What will Yuki probably do when Mike comes?|Tell him where to meet on Saturday.|Give him two tickets.,Go to an art class.,Introduce her uncle.|待ち合わせ場所を Tell me then と言われている
+
+Learning to Listen|[1] When we study a foreign language, we often think about speaking. But listening is the first step. Babies listen to their families for about a year before they say their first ( 1 ). They learn a lot by listening. / [2] Last year, I joined a program for students from five countries. On the first day, I tried to say many things in English, but I didn't really hear what others said. A girl from Kenya told me her name twice, and I still ( 2 ) it. I felt sorry. / [3] That night, our teacher gave us some advice. "Look at the speaker, wait, and ask one question," he said. It sounded easy, but it was ( 3 ) than I thought. I wanted to talk about myself all the time! / [4] The next day, I went to the garden to talk with the girl from Kenya. Her name was Amani. I asked her about her town and waited. She told me about the river near her house and her dream to build a school there. I had many chances to learn new things from her. / [5] By the end of the program, I noticed something. When I listened carefully, people listened to me, ( 4 ). Good communication is mutual. You give, and you also receive. [ A ]|program 企画、講座 / twice 2回 / notice 気づく|p
+( 1 ) に入る語は?|word|book,meal,year|赤ちゃんが初めて話す「言葉」
+( 2 ) に入る語は?|forgot|remembered,wrote,called|2回聞いたのに、の流れで「忘れた」
+( 3 ) に入る語は?|harder|easier,hard,hardest|簡単そうだが、思ったより「難しかった」。than があるので比較級
+( 4 ) に入る語は?|too|either,yet,ago|肯定文の「〜も」は too、否定文では either
+#整序|私は彼女に、学校について話してくれるよう頼みました。|I/asked/her/to tell/me/about her school.|ask 人 to 動詞の原形「人に〜するよう頼む」
+What is the main idea of paragraph [1]?|Listening is important when we learn a language.|Babies can speak from the beginning.,Speaking is easier than listening.,Families should speak foreign languages.|listening is the first step が中心
+Which sentence is NOT true about paragraph [2]?|The writer remembered the girl's name at once.|The writer joined a program last year.,The writer tried to speak a lot on the first day.,The girl said her name two times.|2回聞いても忘れてしまった
+[4]段落の "went to the garden to talk" の to talk と同じ使い方のものは?|I got up early to study.|I want to study science.,I have many books to read.,To swim is fun.|「〜するために」という目的を表す
+[4]段落の "chances to learn" の to learn と同じ使い方のものは?|I need something to drink.|I like to sing.,I ran to catch the bus.,My dream is to be a singer.|前の名詞を説明する「〜するための、〜すべき」
+[5]段落の "mutual" の意味にいちばん近いものは?|It goes both ways.|It is very fast.,It is only for one person.,It is not important.|後の You give, and you also receive が説明になっている。「おたがいの」
+[ A ] に入る文は?|So now I try to listen first.|I will never talk with anyone again.,So I stopped learning English.,Speaking about myself is the best way.|聞くことの大切さを学んだ、という流れ
+○か×か:赤ちゃんは、話し始める前に約1年間、家族の言葉を聞いている。|○|×|[1]段落
+○か×か:先生は、できるだけ多く自分の話をするように助言した。|×|○|相手を見て、待って、質問を一つするという助言
+○か×か:Amani の夢は、町に学校を建てることだ。|○|×|her dream to build a school there
+○か×か:筆者は、最初から人の話を聞くのが得意だった。|×|○|[2][3]段落。自分の話ばかりしたかった
+
+The Way to the Bakery|Ann: Dad, can I help you with the party? / Dad: Thanks, Ann. Could you go and get the cake? I ordered it at Moon Bakery. / Ann: Sure, but [ A ] / Dad: It's near the city hall. Go straight for two blocks and turn right at the post office. / Ann: Wait. [ B ] / Dad: OK. First, go straight for two blocks. / Ann: Two blocks. And then? / Dad: Turn right at the post office. The bakery is on your left, between a bank and a bookstore. / Ann: I see. [ C ] / Dad: It takes only ten minutes on foot. / Ann: Good. [ D ] / Dad: No, I've already paid for it. But could you buy some milk on your way home? / Ann: Yes. Is there anything else you want? / Dad: Well, the bookstore has my favorite magazine... / Ann: [ E ] You always say that!|block 区画 / order 注文する / on your way home 帰る途中で|d
+#会話|I don't know where it is.;Let me write it down.;How long does it take?;Do I have to pay for the cake?;OK, but this is the last time.|A の後は場所の説明。B の後に、もう一度最初から話している。C の後は所要時間。D には「もうはらった」と答えている。E は「いつもそう言うね」と続く
+Where does Ann have to turn right?|At the post office.|At the bank.,At the city hall.,At the bookstore.|turn right at the post office
+What is next to the bakery?|A bank.|A post office.,A school.,A supermarket.|between a bank and a bookstore「銀行と本屋の間」
+How will Ann probably go to the bakery?|She will walk.|She will take a bus.,She will drive.,She will go by train.|on foot「歩いて」
+What will Ann buy for her father besides milk?|A magazine.|A cake.,Bread.,A book about cooking.|ケーキ代はもうはらってある。besides「〜のほかに」`;
+// 2番目と5番目: 日本語|前|並べる語|後
+const NIGO=`京都には何回行ったことがありますか。||how/many times/have/you/been/to|Kyoto?
+この問題は難しすぎて解けません。||this question/is/too/difficult/to/solve|.
+私は、彼がその試合に勝てると思います。||I/think/that/he/can/win/the game|.
+ケンはクラスのほかのだれよりも高くとべます。|Ken|can/jump/higher/than/anyone/else|in the class.
+あなたはどんな種類の音楽に興味がありますか。|What|kind/of/music/are/you|interested in?
+本を読むことは私たちにとって大切です。||reading/books/is/important/for|us.
+駅がどこにあるか彼女に聞いたほうがいいですよ。|You|should/ask/her/where/the station/is|.
+あなたはすぐに泳げるようになるでしょう。||you/will/be/able/to/swim|soon.
+父が台所で料理したカレーはいつもおいしいです。||the curry/cooked/by/my father/is/always|delicious.
+私はあなたに部屋をそうじしてほしい。||I/want/you/to/clean/the room|.
+これは私が今までに見た中で一番よい映画です。||this/is/the best/movie/that/I've ever seen|.
+彼女はいつギターをひき始めましたか。||when/did/she/start/playing/the guitar|?
+この町には見るべきものがたくさんあります。||there/are/many things/to/see/in|this town.
+彼は次に何をすればよいか知りませんでした。||he/didn't/know/what/to/do|next.
+母は私が一人で旅行することを許してくれました。||my mother/allowed/me/to/travel/alone|.
+この部屋には全員が座れるだけのいすがあります。||this room/has/enough/chairs/for/everyone|.
+彼がかいた絵を何枚か見せましょう。||I'll/show/you/some pictures/he/painted|.
+あなたの宿題は毎日しなければなりません。||your/homework/must/be/done/every|day.
+もし明日雨なら、何をしたいですか。||what/do/you/want/to do/if/it's|rainy tomorrow?
+寝る前に電気を消してください。|Please|turn/off/the light/before/you/go|to bed.
+あなたはメグがいつ来るか知っていますか。||do/you/know/what/time/Meg/will|come?
+どのスポーツが一番好きか教えてください。||tell/me/what sport/you/like/best|.
+父は私に車を洗うように頼みました。||my father/asked/me/to/wash/the car|.
+私が帰ったとき、弟は眠っていました。|My brother|was/sleeping/when/I/came/back|home.
+優しい先生として知られているその女性は、私のおばです。|The woman|known/as/a kind/teacher/is/my|aunt.
+私はずっとあなたと話したいと思っていました。||I/have always/wanted/to/talk/with|you.
+奈良は古いお寺で有名です。|Nara|is/famous/for/its/old/temples|.
+図書館への行き方を教えていただけませんか。||could/you/tell/me/the way/to|the library?
+この鳥は英語で何とよばれていますか。|What|is/this/bird/called/in|English?
+兄は私に古いカメラをくれました。||my brother/gave/his/old camera/to|me.
+駅まで車で送ってくれませんか。||can/you/drive/me/to|the station?`;
+const KIND={g:['文法の4択','大問1の型。10問'],r:['書きかえ','大問2の型。空らんに1語を書く'],n:['並べかえ(2番目と5番目)','大問3の型。番号の組み合わせをえらぶ'],f:['チラシ・資料','大問4の型。必要な情報をさがす'],d:['会話文の空らん','大問5の型。5つの文をあてはめる'],p:['長文読解','大問6の型。空らん・英問・○×など'],o:['並べかえ(全文)','日本語に合う語順にする'],c:['会話の受け答え','場面に合う表現をえらぶ'],w:['単語の意味','英語を見て意味をえらぶ'],i:['不規則動詞','過去形と過去分詞を書く'],s:['単語のつづり','例文に合う単語を書く']};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const low=c=>c.map((x,i)=>(i||/^(I\b|I'|Math|Mt|English)/.test(x)?x:x[0].toLowerCase()+x.slice(1)).replace(/[.?]$/,''));
+const D=[],L=(s,f)=>s.split('\n').forEach(l=>f(l.split('|'))),WD=[];
+L(TANGO,([w,m,pos,e,j])=>WD.push({w,m,pos,e:e.replace(/[{}]/g,''),x:e,j}));
+WD.forEach(d=>{const full=`${d.e} ${d.j}`;D.push({id:'w:'+d.w,k:'w',t:d.w,a:d.m,pool:WD.filter(x=>x.pos===d.pos&&x!==d).map(x=>x.m),m:full,say:d.w+'. '+d.e});
+ D.push({id:'s:'+d.w,k:'s',t:d.x,j:d.j,h:d.m,a:d.x.match(/\{(.+?)\}/)[1],m:`${d.w} ${d.m}`,say:d.e})});
+L(DOUSHI,([b,p,pp,m])=>D.push({id:'i:'+b,k:'i',t:b,j:m,ans:[p,pp],a:`${b} - ${p} - ${pp}`.replace(/\//g,' / '),m,say:`${b}, ${p.split('/')[0]}, ${pp.split('/')[0]}`}));
+L(BUNPO,([t,a,o,m])=>D.push({id:'g:'+t,k:'g',t,a,o:o.split(/,(?! )/),m,say:t.replace('___',a.startsWith('(')?'':a).replace(/  /g,' '),full:1}));
+L(SEIJO,([j,e])=>{const c=e.split('/');D.push({id:'o:'+j,k:'o',t:j,c,a:c.join(' ').replace(' ,',','),m:j,say:c.join(' ')})});
+L(KAKI,([q,t,a,m])=>{const ans=a.split(','),n=[...ans];D.push({id:'r:'+q+t.length,k:'r',q,t,ans,a:t.replace(/#/g,()=>n.shift().split('/')[0]),m,say:''})});
+L(KAIWA,([t,a,...r])=>{const m=r.pop();D.push({id:'c:'+t,k:'c',t,a,o:r[0].split(/,(?! )/).map(x=>x),m,say:t.replace('___',a).replace(/ \/ /g,' ').replace(/[AB]: /g,'')})});
+const TXT=CHOBUN.split('\n\n').map(b=>{const [head,...qs]=b.split('\n'),[h,t,n,k='p']=head.split('|');const x={h,t,n,k,ids:[]};qs.forEach((l,i)=>{const p=l.split('|'),id='p:'+h+':'+i;x.ids.push(id);
+ if(p[0]==='#会話'){const sl=p[1].split(';');D.push({id,k,t:'[ A ]〜[ E ] に入る文を、下からえらぼう。',sl,a:sl.map((s,i)=>'ABCDE'[i]+' '+s).join(' / '),m:p[2],x})}
+ else if(p[0]==='#整序'){const c=p[2].split('/');D.push({id,k,t:`「${p[1]}」という意味になるように並べかえよう。`,c,a:c.join(' '),m:p[3],say:c.join(' '),x})}
+ else D.push({id,k,t:p[0],a:p[1],o:p[2].split(/,(?! |\d{3}\b)/),m:p[3],x,en:/^○か×か/.test(p[0])?0:1})});return x});
+const CN='①②③④⑤⑥⑦⑧';
+L(NIGO,([j,pre,c,post])=>{c=c.split('/');const a=`${pre} ${c.join(' ')} ${post}`.trim().replace(/ ([.?])$/,'$1');D.push({id:'n:'+j,k:'n',t:j,pre,c,post,a:a[0].toUpperCase()+a.slice(1),m:'',say:a})});
+D.filter(d=>d.k==='o'&&d.c.length>=6&&new Set(low(d.c)).size===d.c.length).forEach(d=>{const e=d.a.slice(-1);D.push({id:'n:'+d.t,k:'n',t:d.t,pre:'',c:low(d.c),post:e,a:d.a,m:'',say:d.a})});
+D.forEach(d=>{if(d.k==='r')d.say=d.a});
+const by=Object.fromEntries(D.map(d=>[d.id,d])),norm=s=>s.normalize('NFKC').replace(/[’‘]/g,"'").trim().toLowerCase().replace(/[.?!,]+$/,'').replace(/\s+/g,' '),hit=(v,a)=>a.split('/').some(x=>norm(x)===norm(v));
+const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const talk=t=>{try{const s=speechSynthesis;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;s.speak(u)}catch{}};
+const canTalk='speechSynthesis' in window;
+
+// 記録 items[id]={l:段階, d:次の復習日, t:更新時刻, n:誤答数, last:直前の正誤}
+let P={items:{},days:{},exam:'',et:0};const KEY='nyushi-eigo-v1';
+const merge=(a,b)=>{b=b&&typeof b==='object'?b:{};const r={items:{...a.items},days:{...a.days},exam:a.exam,et:a.et};
+ for(const i in b.items||{})if(!r.items[i]||b.items[i].t>r.items[i].t)r.items[i]=b.items[i];
+ for(const i in b.days||{})r.days[i]=Math.max(r.days[i]||0,+b.days[i]||0);
+ if((b.et||0)>r.et){r.et=b.et;r.exam=String(b.exam||'')}return r};
+try{P=merge(P,JSON.parse(localStorage.getItem(KEY)))}catch{}
+let ref=null,tm,busy=false,again=false;
+const push=async()=>{if(!ref)return;if(busy){again=true;return}busy=true;
+ try{const s=await ref.get();if(!s.exists&&s.metadata?.fromCache)throw 0;if(s.exists)P=merge(P,JSON.parse(s.data().json));await ref.set({json:JSON.stringify(P)});$('sync').textContent='記録は保存されています。'}
+ catch{$('sync').textContent='今はこの端末にだけ記録しています。'}
+ busy=false;if(again){again=false;push()}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}clearTimeout(tm);tm=setTimeout(push,1500)};
+const mark=(id,ok)=>{const o=P.items[id]||{l:0,n:0},early=ok&&o.last===1&&o.d>day(),l=early?o.l:ok?Math.min(o.l+1,5):0; // 復習日より前の正解では段階を上げない
+ P.items[id]={l,n:o.n+(ok?0:1),d:early?o.d:ok?day([0,1,3,7,14,30][l]):day(),t:Date.now(),last:ok?1:0};P.days[day()]=(P.days[day()]||0)+1;save()};
+const weak=()=>D.filter(d=>P.items[d.id]?.last===0),due=d=>P.items[d.id]&&P.items[d.id].d<=day();
+const pick=(pool,n)=>[...mix(pool.filter(due)),...mix(pool.filter(d=>!P.items[d.id])),...mix(pool.filter(d=>P.items[d.id]&&!due(d))).sort((a,b)=>P.items[a.id].d<P.items[b.id].d?-1:1)].slice(0,n);
+
+const show=v=>{for(const i of['home','quiz','list'])$(i).hidden=i!==v;scrollTo(0,0);if(v==='home')home();if(v==='list')list()};
+const SEN=D.filter(d=>d.k==='o'),sd=SEN[Math.floor(new Date(day()+'T00:00')/864e5)%SEN.length];
+const home=()=>{$('sen').textContent=sd.a;$('senj').textContent=sd.t;$('sens').hidden=!canTalk;
+ $('exam').value=P.exam;const n=P.exam?Math.round((new Date(P.exam+'T00:00')-new Date(day()+'T00:00'))/864e5):null,w=weak();
+ $('count').textContent=n===null?'単語も文法も、毎日少しずつ。':n>0?`入試まであと${n}日`:n===0?'今日が本番。':'入試、おつかれさまでした。';
+ $('kinds').innerHTML=Object.entries(KIND).map(([k,[nm,s]])=>{const a=D.filter(d=>d.k===k),m=a.filter(d=>P.items[d.id]?.l>=3).length;return `<button data-k="${k}"><b>${nm}</b><span class="sub">定着 ${m} / ${a.length}</span><span class="sub">${s}</span><span class="bar"><i style="width:${m/a.length*100}%"></i></span></button>`}).join('');
+ $('wt').textContent=w.length?`苦手 ${w.length}問`:'苦手はまだありません';$('weak').disabled=!w.length;
+ const ds=[-6,-5,-4,-3,-2,-1,0].map(o=>[day(o),P.days[day(o)]||0]),mx=Math.max(10,...ds.map(d=>d[1]));
+ $('week').innerHTML=ds.map(([d,c])=>`<div><b>${c}</b><i style="height:${c/mx*80}px"></i>${+d.slice(5,7)}/${+d.slice(8)}</div>`).join('')};
+
+let S=null,tick;
+const start=(q,m)=>{if(!q.length)return;S={mode:m,q:q.map(d=>d.id),i:0,n:q.length,ok:0,miss:[],ans:[],end:m==='test'?Date.now()+3e6:0};show('quiz');run()};
+const run=()=>{clearInterval(tick);$('clock').textContent='';if(S.end){tick=setInterval(clock,500);clock()}ask()};
+const clock=()=>{const s=Math.max(0,Math.ceil((S.end-Date.now())/1000));$('clock').textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(!s)grade()};
+const inp=(i,n,l,c='')=>`<input class="f en ${c}" data-f="${i}" id="f${i}" lang="en" aria-label="${l}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="${i<n-1?'next':'done'}">`;
+const LEAD={w:'意味は?',s:'空らんに入る単語を書こう。',i:'過去形と過去分詞を書こう。',g:'空らんに入るものは?',o:'日本語に合うように並べかえよう。',r:'ほぼ同じ意味になるように書こう。',c:'空らんに入る表現は?',p:'本文を読んで答えよう。',f:'資料を読んで答えよう。',d:'会話を読んで答えよう。',n:'日本語に合うように並べよう。'};
+const ask=()=>{const d=by[S.q[S.i]],T=S.mode==='test',B=$('body');let h=`<p class="sub">${KIND[d.k][0]}・${LEAD[d.k]}</p>`;
+ $('prog').textContent=S.i<S.n?`${S.i+1} / ${S.n}`:`もう一度 あと${S.q.length-S.i}問`;
+ if(d.x)h+=`<div class="text en" tabindex="0"><p><b>${esc(d.x.h)}</b></p>${d.x.t.split(' / ').map(p=>`<p>${esc(p)}</p>`).join('')}<p class="sub">${esc(d.x.n)}</p></div>`;
+ if(d.k==='w')h+=`<p class="q en big">${esc(d.t)}</p>`;
+ else if(d.k==='s')h+=`<p class="q en">${esc(d.t).replace(/\{(.+?)\}/,(_,w)=>inp(0,1,'単語'))}<br><span class="ja">${esc(d.j)}</span></p><p class="sub">ヒント:「${esc(d.h)}」 ${d.a[0]} から始まる${d.a.length}文字</p>`;
+ else if(d.k==='i')h+=`<p class="q en big">${esc(d.t)}<br><span class="ja">${esc(d.j)}</span></p><div class="two2"><label>過去形${inp(0,2,'過去形')}</label><label>過去分詞${inp(1,2,'過去分詞')}</label></div>`;
+ else if(d.k==='r'){let i=0;h+=`<p class="q en"><span style="font-weight:500">${esc(d.q)}</span></p><p class="q en">${esc(d.t).replace(/#(?!\d)/g,()=>inp(i++,d.ans.length,`${i}番目の空らん`))}</p>`}
+ else if(d.k==='n')h+=`<p class="q">${esc(d.t)}</p><p class="en" style="font-size:18px">${esc(d.pre)} [ ${d.c.map(()=>'＿').join(' / ')} ] ${esc(d.post)}</p><div class="line chips en" id="ln" aria-label="並べた語"></div><div class="chips en" id="bk"></div><p style="margin:16px 0 8px"><b>2番目と5番目の組み合わせは?</b></p><div class="opts pair" id="opt"></div>`;
+ else if(d.sl)h+=`<p class="q">${esc(d.t)}</p><div class="opts en">${d.sl.map((x,i)=>`<button class="btn slot" data-s="${i}"></button>`).join('')}</div><div class="opts en" id="bank">${mix(d.sl).map(x=>`<button class="btn" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
+ else if(d.c)h+=`<p class="q">${esc(d.t)}</p><div class="line chips en" id="ln" aria-label="並べた語"></div><div class="chips en" id="bk"></div>`;
+ else h+=`<p class="q en">${esc(d.t).split(' / ').join('<br>').replace('___','(\u2003\u2003\u2003)')}</p>`;
+ const typed=d.ans||d.k==='s';
+ if(d.k==='n');
+ else if(typed||d.c||d.sl)h+=`<div class="act">${d.c?'<button class="btn" id="undo">1つもどす</button>':''}<button class="btn main ${d.c?'':'wide'}" id="chk">${T?'次へ':'答え合わせ'}</button></div>`;
+ else h+=`<div class="opts ${d.k==='w'?'':'en'}">${mix([d.a,...(d.o||mix(d.pool).slice(0,3))]).map(o=>`<button class="btn" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ B.innerHTML=h+'<div id="out" role="status"></div>';scrollTo(0,0);
+ if(typed){const fs=[...B.querySelectorAll('.f')],an=d.ans||[d.a],go=()=>{const v=fs.map(f=>f.value);if(!T&&v.some(x=>!x.trim())){fs.find(f=>!f.value.trim()).focus();return}
+   const r=v.map((x,i)=>hit(x,an[i])),ok=r.every(Boolean);if(T)return next({v:v.join(' , '),ok});fs.forEach((f,i)=>{f.disabled=true;if(!r[i])f.classList.add('ng')});B.querySelector('.act').remove();judged(d,ok)};
+  fs.forEach((f,i)=>f.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();i<fs.length-1?fs[i+1].focus():go()}});$('chk').onclick=go}
+ else if(d.sl){const v=d.sl.map(()=>''),bs=[...B.querySelectorAll('[data-s]')],ws=[...B.querySelectorAll('[data-w]')];let at=0;
+  const up=()=>{bs.forEach((b,i)=>{b.textContent='ABCDE'[i]+'  '+(v[i]||'');b.classList.toggle('now',i===at)});ws.forEach(b=>b.disabled=v.includes(b.dataset.w));$('chk').disabled=!T&&v.includes('')};up();
+  bs.forEach((b,i)=>b.onclick=()=>{v[i]='';at=i;up()});ws.forEach(b=>b.onclick=()=>{if(at<0)return;v[at]=b.dataset.w;at=v.indexOf('',at)<0?v.indexOf(''):v.indexOf('',at);up()});
+  $('chk').onclick=()=>{const g=v.filter((x,i)=>x===d.sl[i]).length,ok=g===v.length;if(T)return next({v:v.map((x,i)=>'ABCDE'[i]+' '+(x||'なし')).join(' / '),ok,g});at=-1;up();bs.forEach((b,i)=>{b.disabled=true;b.classList.add(v[i]===d.sl[i]?'good':'bad')});$('bank').remove();B.querySelector('.act').remove();judged(d,ok,`5問中${g}問正解`)}}
+ else if(d.k==='n'){const N=d.c.length,ord=mix(d.c.map((x,i)=>i)),num=ord.map((x,i)=>i).sort((a,b)=>ord[a]-ord[b]),pr=(a,b)=>`${CN[a]} ― ${CN[b]}`,right=pr(num[1],num[4]),wrong=new Set(),seq=[];
+  while(wrong.size<3){const [a,b]=mix(ord.map((x,i)=>i)),p=Math.random()<.45?pr(num[1],b):Math.random()<.6?pr(a,num[4]):pr(a,b);if(p!==right&&p[0]!==p[4])wrong.add(p)}
+  $('opt').innerHTML=mix([right,...wrong]).map(o=>`<button class="btn" data-o="${o}">${o}</button>`).join('');
+  const up=()=>{$('ln').innerHTML=seq.map(i=>`<button data-b="${i}">${CN[i]} ${esc(d.c[ord[i]])}</button>`).join('');$('bk').innerHTML=ord.map((x,i)=>seq.includes(i)?'':`<button data-c="${i}">${CN[i]} ${esc(d.c[x])}</button>`).join('')};up();
+  $('bk').onclick=e=>{const i=e.target.dataset?.c;if(i!=null){seq.push(+i);up()}};$('ln').onclick=e=>{const i=e.target.dataset?.b;if(i!=null){seq.splice(seq.indexOf(+i),1);up()}};
+  for(const b of $('opt').children)b.onclick=()=>{const v=b.dataset.o,ok=v===right;if(T)return next({v,ok});for(const x of $('opt').children){x.disabled=true;if(x.dataset.o===right)x.classList.add('good')}if(!ok)b.classList.add('bad');judged(d,ok)}}
+ else if(d.c){const lw=low(d.c),bank=mix(lw.map((x,i)=>i)),seq=[],end=d.a.slice(-1);
+  const up=()=>{$('ln').innerHTML=seq.map(i=>`<button data-b="${i}">${esc(lw[i])}</button>`).join('')+(seq.length===lw.length?`<b style="font-size:24px">${end}</b>`:'');$('bk').innerHTML=bank.filter(i=>!seq.includes(i)).map(i=>`<button data-c="${i}">${esc(lw[i])}</button>`).join('');$('chk').disabled=!T&&seq.length<lw.length};up();
+  $('bk').onclick=e=>{const i=e.target.dataset?.c;if(i!=null){seq.push(+i);up()}};$('ln').onclick=e=>{const i=e.target.dataset?.b;if(i!=null){seq.splice(seq.indexOf(+i),1);up()}};$('undo').onclick=()=>{seq.pop();up()};
+  $('chk').onclick=()=>{const v=seq.map(i=>lw[i]).join(' '),ok=v===lw.join(' ');if(T)return next({v,ok});B.querySelector('.act').remove();$('ln').onclick=null;judged(d,ok)}}
+ else for(const b of B.querySelectorAll('[data-o]'))b.onclick=()=>{const v=b.dataset.o,ok=v===d.a;if(T)return next({v,ok});B.querySelectorAll('[data-o]').forEach(x=>{x.disabled=true;if(x.dataset.o===d.a)x.classList.add('good')});if(!ok)b.classList.add('bad');judged(d,ok)}};
+const card=d=>`<div class="res"><p class="a en">${esc(d.k==='w'?`${d.t} … ${d.a}`:d.k==='g'?d.say:d.a)}</p>${d.m?`<p>${esc(d.m)}</p>`:''}${d.say&&canTalk?`<button class="say" id="sayb">聞く</button>`:''}</div>`;
+// 同じ回の解き直しで正解しても、苦手には残す
+const record=(d,ok)=>{if(S.i<S.n){mark(d.id,ok);if(ok)S.ok++;else S.miss.push(d.id)}if(!ok)S.q.push(d.id)};
+const judged=(d,ok,note)=>{record(d,ok);$('out').innerHTML=`<p class="mark" style="margin-top:14px">${ok?'○ 正解':'× '+(note||'ざんねん')}</p>`+card(d)+`<div class="act"><button class="btn wide main" id="nx">次へ</button></div>`;if($('sayb'))$('sayb').onclick=()=>talk(d.say);$('nx').onclick=step;$('nx').focus({preventScroll:true});$('nx').scrollIntoView({block:'nearest'})};
+const step=()=>{S.i++;S.i<S.q.length?ask():finish()};
+const next=a=>{S.ans.push(a);S.i++;S.i<S.n?ask():grade()};
+const what=d=>d.k==='s'?d.j:d.k==='r'?d.q:d.x?`${d.x.h}: ${d.t}`:d.t.replace('___','(   )');
+const finish=()=>{$('prog').textContent='結果';const m=S.miss.map(i=>by[i]);
+ $('body').innerHTML=`<p class="done">${S.ok} / ${S.n}</p><p>${m.length?'間違えた問題は、苦手に入りました。':'全問正解です。次の復習日に、また出題します。'}</p><ul class="rev">${m.map(d=>`<li><div><span class="sub">${esc(what(d))}</span><br><b class="en">${esc(d.a)}</b></div></li>`).join('')}</ul><div class="act"><button class="btn" id="hm">ホームへ</button><button class="btn main" id="mr">もう10問</button></div>`;
+ S=null;$('hm').onclick=()=>show('home');$('mr').onclick=()=>start(today(),'drill')};
+const grade=()=>{clearInterval(tick);$('clock').textContent='';$('prog').textContent='答え合わせ';S.end=0;while(S.ans.length<S.n)S.ans.push({v:'',ok:false});
+ const sz=S.q.map(i=>by[i].sl?5:1),all=sz.reduce((a,b)=>a+b,0),c=S.ans.reduce((x,a,n)=>x+(sz[n]>1?a.g||0:a.ok?1:0),0);if(!S.graded)S.q.forEach((i,n)=>mark(i,S.ans[n].ok));S.graded=true;scrollTo(0,0);
+ $('body').innerHTML=`<p class="done">${Math.round(c/all*100)}点</p><p>${all}か所中${c}か所正解。間違えた問題は、苦手に入りました。</p><ul class="rev">${S.q.map((i,n)=>{const d=by[i],a=S.ans[n];return `<li><div><span class="sub">${esc(what(d))}</span><br><b class="en">${esc(d.a)}</b>${a.ok?'':`<br><span class="sub">あなたの答え:${esc(a.v||'なし')}</span><br><span class="sub">${esc(d.m)}</span>`}</div><b class="mark">${sz[n]>1?`${a.g||0}/5`:a.ok?'○':'×'}</b></li>`}).join('')}</ul><div class="act"><button class="btn wide main" id="fix">ホームへ</button></div>`;
+ $('fix').onclick=()=>{S=null;show('home')}};
+
+const list=()=>{const q=$('find').value.trim().toLowerCase(),f=$('filt').value,a=D.filter(d=>(f==='all'||f===d.k||(f==='weak'&&P.items[d.id]?.last===0))&&(!q||(what(d)+d.a+d.m).toLowerCase().includes(q)));
+ $('items').innerHTML=a.map(d=>{const p=P.items[d.id];return `<li><small>${!p?'':p.last===0?'苦手':p.l>=3?'定着':'学習中'}</small><span class="sub">${esc(what(d))}</span><br><b class="en">${esc(d.a)}</b><br><span class="sub">${esc(d.m)}</span></li>`}).join('')||'<li>あてはまる問題がありません。</li>'};
+$('filt').innerHTML='<option value="all">すべて</option><option value="weak">苦手だけ</option>'+Object.entries(KIND).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('find').oninput=$('filt').onchange=list;
+const today=()=>{const p=pick(D.filter(d=>!d.x),D.length),o=p.filter(due).slice(0,7),c={g:3,r:2,n:2,w:1,i:1,c:1,o:0,s:0};
+ for(const d of p)if(o.length<10&&!o.includes(d)&&o.filter(x=>x.k===d.k).length<c[d.k])o.push(d);
+ for(const d of p)if(o.length<10&&!o.includes(d))o.push(d);return mix(o)};
+const read=n=>start(TXT[n].ids.map(i=>by[i]),'drill'),fresh=(k,min=0)=>TXT.map((t,i)=>[i,t.k===k&&t.ids.length>=min?0:1e6,t.ids.filter(x=>P.items[x]).length+Math.random()]).sort((a,b)=>a[1]+a[2]-b[1]-b[2])[0][0];
+$('go').onclick=()=>start(today(),'drill');$('sens').onclick=()=>talk(sd.a);
+$('kinds').onclick=e=>{const b=e.target.closest('[data-k]');if(b)'fdp'.includes(b.dataset.k)?read(fresh(b.dataset.k)):start(pick(D.filter(d=>d.k===b.dataset.k),10),'drill')};
+$('txts').innerHTML=[['f','チラシ・資料'],['d','会話文'],['p','長文']].map(([k,n])=>`<p style="width:100%"><b>${n}</b></p>`+TXT.map((t,i)=>t.k===k?`<button class="btn en" data-x="${i}">${esc(t.h)} <span class="sub">${t.ids.length}問</span></button>`:'').join('')).join('');$('txts').onclick=e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(x)read(+x)};
+$('weak').onclick=()=>start(mix(weak()).slice(0,10),'drill');
+$('test').onclick=()=>{const g=(k,n,f=()=>true)=>mix(D.filter(d=>d.k===k&&f(d))).slice(0,n),t=(k,m)=>TXT[fresh(k,m)].ids.map(i=>by[i]);
+ start([...g('g',10),...g('r',5,d=>d.ans.length===1),...g('n',5),...t('f'),...t('d'),...t('p',14)],'test')};
+$('tolist').onclick=()=>show('list');$('back').onclick=()=>show('home');$('quit').onclick=()=>{clearInterval(tick);S=null;show('home')};
+$('exam').onchange=e=>{P.exam=e.target.value;P.et=Date.now();save();home()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+const boot=d=>{if(d?.S&&d.S.q?.every(i=>by[i])){S=d.S;show('quiz');S.graded?grade():S.i<S.q.length?run():finish()}else show('home')};
+hot?.ready?hot.ready(boot):boot(hot?.data);
+const local='記録はこの端末のブラウザに保存します。';
+(async()=>{try{const u=await window.claude?.use?.('user'),db=await window.claude?.use?.('db'),id=u&&await u.id();if(!db||!id){$('sync').textContent=local;return}
+ ref=db.doc('data/users/'+id+'/progress');await push();try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}if(!$('home').hidden)home()}catch{$('sync').textContent=local}})();
+window.__D=D;
+}
+</script></body></html>
